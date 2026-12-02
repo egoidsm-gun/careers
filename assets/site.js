@@ -13,7 +13,7 @@
   })();
   window.__EGO_VER = VER;
   if (document.querySelector('[data-deck]')) {   // 컬처덱 페이지에서만 슬라이드 뷰어(assets/viewer.js)
-    var hold = document.createElement('style'); hold.id = 'dv-hold'; hold.textContent = '.dvsec,.dvtoc{opacity:0}'; document.head.appendChild(hold);   // 뷰어 스타일이 올 때까지 섹션을 숨겨 스타일 없는 깜빡임을 막는다(viewer.js가 걷음, 4초 안에 못 오면 그냥 보인다)
+    var hold = document.createElement('style'); hold.id = 'dv-hold'; hold.textContent = '.dvsec{opacity:0}'; document.head.appendChild(hold);   // 뷰어 스타일이 올 때까지 섹션을 숨겨 스타일 없는 깜빡임을 막는다(viewer.js가 걷음, 4초 안에 못 오면 그냥 보인다)
     setTimeout(function () { hold.remove(); }, 4000);
     var dk = document.createElement('script'); dk.src = BASE + 'assets/viewer.js?v=' + VER; dk.defer = true; document.head.appendChild(dk);
   }

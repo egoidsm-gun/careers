@@ -12,7 +12,7 @@
   var sec = host.closest('.dvsec');
 
   var stage, fill, count, prev, next;
-  var imgs = [], srcs = [], thumbs = [], idx = -1, last = 0, z = 1, tSettle = 0, lastSwipe = 0;
+  var imgs = [], srcs = [], idx = -1, last = 0, z = 1, tSettle = 0, lastSwipe = 0;
 
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -48,8 +48,6 @@
     cur.style.zIndex = ++z;                        // 새 장은 늘 맨 위에서 나타난다
     cur.removeAttribute('aria-hidden'); cur.classList.add('on');
     if (was >= 0) imgs[was].setAttribute('aria-hidden', 'true');
-    if (thumbs[was]) { thumbs[was].classList.remove('on'); thumbs[was].removeAttribute('aria-current'); }
-    if (thumbs[n]) { thumbs[n].classList.add('on'); thumbs[n].setAttribute('aria-current', 'true'); }
     clearTimeout(tSettle); tSettle = setTimeout(settle, 300);
     count.textContent = pad(n + 1) + ' / ' + pad(last + 1);
     fill.style.width = ((n + 1) / (last + 1) * 100) + '%';
@@ -113,29 +111,6 @@
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { lastSwipe = Date.now(); go(idx + (dx < 0 ? 1 : -1)); }
     }, { passive: true });
     stage.addEventListener('touchcancel', function () { on = false; }, { passive: true });
-
-    /* 한눈에 보기: .dvthumbs[data-from][data-to] 칸마다 그 범위 장의 작은 그림(같은 판 폴더의 t/)을 깐다.
-       누르면 그 장을 열고 뷰어를 화면 가운데로 올린다. 덱을 새 판으로 바꾸면 culture.html의 장 범위도 같이 볼 것 */
-    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    Array.prototype.forEach.call(document.querySelectorAll('.dvthumbs[data-from]'), function (box) {
-      var a = Math.max(1, parseInt(box.getAttribute('data-from'), 10) || 1);
-      var b = Math.min(list.length, parseInt(box.getAttribute('data-to'), 10) || list.length);
-      box.textContent = '';
-      for (var n = a; n <= b; n++) (function (i) {
-        var s = list[i], t = el('button', 'dvt'), im = new Image(), no = el('span');
-        t.type = 'button';
-        t.setAttribute('aria-label', (i + 1) + '장 열기' + (s.alt ? ': ' + s.alt.split(' — ')[0] : ''));
-        im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = 480; im.height = 270; im.draggable = false;
-        im.src = DIR + 't/' + s.src;
-        no.textContent = pad(i + 1);
-        t.appendChild(im); t.appendChild(no); box.appendChild(t); thumbs[i] = t;
-        t.addEventListener('click', function () {
-          go(i);
-          stage.focus({ preventScroll: true });
-          stage.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
-        });
-      })(n - 1);
-    });
 
     var h = hashIndex();
     go(h >= 0 ? h : 0, true);   // 처음 그릴 때는 주소를 건드리지 않는다

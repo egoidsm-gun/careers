@@ -1,11 +1,10 @@
 /* 컬처덱 슬라이드 뷰어 — 최신 덱(16:9)을 한 장씩. site.js → viewer.js가 [data-deck] 페이지(컬처덱)에서만 불러온다.
    페이지 머리(히어로) 아래에 놓이고, 뷰어까지 내려오면 메타 줄·슬라이드·조작줄이 한 화면에 든다:
-   슬라이드 폭 = (한 화면 − 내비 − 슬라이드 밖 높이) × 16/9, 칸 폭을 넘지 않게. '슬라이드 밖 높이'(--dvx)는 아래 조각 높이들의 합이다.
-   아래 '한눈에 보기'(.dvtoc)의 작은 그림은 viewer.js가 깐다 — 그림은 판 폴더의 t/(480px). */
+   슬라이드 폭 = (한 화면 − 내비 − 슬라이드 밖 높이) × 16/9, 칸 폭을 넘지 않게. '슬라이드 밖 높이'(--dvx)는 아래 조각 높이들의 합이다. */
 
 /* ---------- 기본(폰: 칸 폭 그대로, 높이 맞춤 없음) ---------- */
-.dvsec,.dvtoc{transition:opacity .35s ease}
-.dvsec{padding:32px 0 8px}   /* viewer.js가 스타일을 받은 뒤 site.js가 건 opacity:0을 걷으면 이 전환으로 나타난다 */
+.dvsec{transition:opacity .35s ease}
+.dvsec{padding:32px 0 40px}   /* viewer.js가 스타일을 받은 뒤 site.js가 건 opacity:0을 걷으면 이 전환으로 나타난다 */
 .dvmeta{margin:0 0 16px;font-size:12.5px;line-height:1.5;color:var(--mute)}
 .dv-err{color:var(--mute);font-size:15px;padding:56px 0;text-align:center}
 
@@ -37,7 +36,7 @@
     --dv-pgap:14px;--dv-bar:3px;--dv-cgap:12px;--dv-btn:44px;    /* 진행 막대 · 조작줄 */
     --dvx:calc(var(--dv-air) * 2 + var(--dv-meta) + var(--dv-hgap) + var(--dv-pgap) + var(--dv-bar) + var(--dv-cgap) + var(--dv-btn));
     --dvw:min(100%,max(360px,calc((100svh - var(--nav) - var(--dvx)) * 16 / 9)));
-    padding:48px 0 8px;
+    padding:48px 0 40px;
   }
   .dvsec .wrap > *{width:var(--dvw);margin-left:auto;margin-right:auto}
   .dvmeta{font-size:13px;line-height:var(--dv-meta);height:var(--dv-meta);white-space:nowrap;margin-bottom:var(--dv-hgap)}
@@ -50,23 +49,5 @@
   .dvsec{--dv-air:14px;--dv-hgap:12px;--dv-pgap:10px;--dv-cgap:8px}
 }
 
-/* ---------- 한눈에 보기: 장마다 작은 그림, 누르면 그 장으로 ---------- */
-.dvch{margin-top:44px}
-.dvtoc .dvch:first-child{margin-top:0}
-.dvch .k{font-family:var(--disp);letter-spacing:.12em;color:var(--acc);font-size:13px;line-height:1}
-.dvch h3{font-size:clamp(19px,1.6vw,22px);font-weight:800;letter-spacing:-.02em;margin:10px 0 16px}
-.dvthumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media (min-width:640px){.dvthumbs{grid-template-columns:repeat(4,1fr);gap:14px}}
-@media (min-width:1024px){.dvthumbs{grid-template-columns:repeat(6,1fr)}}
-.dvt{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:6px;overflow:hidden;background:#fff;cursor:pointer;
-  box-shadow:0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .15s,transform .15s;-webkit-tap-highlight-color:transparent}
-.dvt img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
-.dvt span{position:absolute;left:6px;bottom:6px;padding:4px 6px;border-radius:4px;background:rgba(0,0,0,.62);color:#fff;
-  font-family:var(--disp);font-weight:500;font-size:11px;line-height:1;letter-spacing:.08em;font-variant-numeric:tabular-nums}
-.dvt.on{box-shadow:0 0 0 2px var(--acc)}
-.dvt.on span{background:var(--acc)}
-.dvt:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-@media (hover:hover){.dvt:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.35)}.dvt.on:hover{box-shadow:0 0 0 2px var(--acc)}}
-
-@media (prefers-reduced-motion:reduce){.dvsec,.dvtoc,.dv-img,.dv-bar i,.dv-btn,.dvt{transition:none}}
-@media print{.dv-ctl,.dv-bar,.dvtoc{display:none}.dv-stage{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.dvsec,.dv-img,.dv-bar i,.dv-btn{transition:none}}
+@media print{.dv-ctl,.dv-bar{display:none}.dv-stage{box-shadow:none}}
