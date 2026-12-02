@@ -52,6 +52,7 @@
 
 /* ---------- 한눈에 보기: 장마다 작은 그림, 누르면 그 장으로 ---------- */
 .dvch{margin-top:44px}
+.dvtoc .dvch:first-child{margin-top:0}
 .dvch .k{font-family:var(--disp);letter-spacing:.12em;color:var(--acc);font-size:13px;line-height:1}
 .dvch h3{font-size:clamp(19px,1.6vw,22px);font-weight:800;letter-spacing:-.02em;margin:10px 0 16px}
 .dvthumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
