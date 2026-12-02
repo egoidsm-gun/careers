@@ -330,6 +330,17 @@ a.row:hover .t{color:var(--acc)}
 .wip b{display:inline-block;font-family:var(--disp);font-weight:600;letter-spacing:.14em;color:var(--acc);margin-right:12px}
 @media (max-width:639px){.wip p{font-size:13px;padding:12px 20px}.wip b{display:block;margin:0 0 2px}}
 @media print{.wip{display:none}}
+/* 창업자 이야기(founder/) — 장면마다 왼쪽 제목·오른쪽 글, 이름 풀이, 다짐 한 줄 */
+.story .grid.g2{gap:48px;align-items:start}
+.story .lead + .lead{margin-top:1em}
+.story .lead b{color:var(--fg)}
+.name-eq{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.15em .45em;font-family:var(--disp);font-weight:600;font-size:clamp(40px,7vw,96px);line-height:1;margin:28px 0 40px}
+.name-eq span{display:inline-flex;flex-direction:column}
+.name-eq small{font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:max(13px,.17em);font-weight:600;color:var(--mute);margin-top:.55em;letter-spacing:0}
+.name-eq i{font-style:normal;color:var(--mute);font-weight:500}
+.name-eq b{color:var(--acc);font-weight:600}
+.vow{font-size:clamp(20px,2.1vw,28px);font-weight:800;line-height:1.45;letter-spacing:-.02em;color:var(--acc);margin:32px 0 0}
+.vow small{display:block;margin-top:10px;font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0}
 .offices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
 .office{border-top:2px solid var(--fg);padding-top:16px}
 .office b{font-size:22px;letter-spacing:-.02em}
