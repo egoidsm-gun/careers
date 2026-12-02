@@ -323,11 +323,6 @@ a.row:hover .t{color:var(--acc)}
 .kv dd b{color:var(--fg)}
 @media (max-width:600px){.kv{grid-template-columns:1fr}.kv dt{border:0;padding-bottom:0}.kv dd{padding-top:6px}}
 
-/* ---------- 컬처덱 = 넷플릭스 컬처 메모 포맷(jobs.netflix.com/culture, 2026-10-13 실측) ----------
-   가운데 한 기둥(≥1440에서 41.7vw, 1440=600·2000=835), 히어로 = 큰 제목 100px + 버튼(약 72vh),
-   도입 선언문 H3 2.33vw(33.6@1440·46.7@2000), 본문 .93vw(13.4@1440·18.7@2000) 행간 1.7,
-   장 제목 100px 고정(폰 63px·가운데 정렬), 2열 격자(제목 2.5vw = 36@1440·50@2000, 열 간격 8%),
-   인용문 35px/900 행간 1.7. 한글이라 본문 하한 16.5px·선언문 하한 26px은 넷플릭스보다 크게 잡았다. */
 /* 공사중 팻말(2026-10-13, 사용자 "지원자들이 보면 좀 그래, 맨 윗부분에 공사중 팻말") — 내비 바로 아래 한 줄. 오렌지·검정 공사 테이프 줄 + 한 문장. 페이지가 완성되면 통째로 지운다 */
 .wip{border-bottom:1px solid var(--line)}
 .wip::before{content:"";display:block;height:8px;background:repeating-linear-gradient(-45deg,var(--acc) 0 14px,#121214 14px 28px)}
@@ -335,51 +330,6 @@ a.row:hover .t{color:var(--acc)}
 .wip b{display:inline-block;font-family:var(--disp);font-weight:600;letter-spacing:.14em;color:var(--acc);margin-right:12px}
 @media (max-width:639px){.wip p{font-size:13px;padding:12px 20px}.wip b{display:block;margin:0 0 2px}}
 @media print{.wip{display:none}}
-.cd-hero{position:relative;min-height:calc(72svh - var(--nav));display:flex;align-items:center;text-align:center;padding:56px 0 88px}
-.cd-hero .wrap{width:100%}
-.cd-title{font-family:var(--disp);font-weight:600;text-transform:uppercase;font-size:clamp(60px,16vw,100px);line-height:.92;letter-spacing:0;margin:0 0 26px}
-.cd-meta{font-family:var(--disp);letter-spacing:.14em;color:var(--mute);font-size:12px;margin:0 0 26px}
-.cd{margin:0 auto;width:min(100% - 2*clamp(24px,12.8vw,50px),max(41.7vw,640px),880px);padding-bottom:48px;font-size:clamp(16.5px,.95vw,19px);line-height:1.7;color:var(--fg2)}
-.cd p{margin:0 0 1.25em}
-.cd b{color:var(--fg)}
-.cd ul{margin:0 0 1.25em;padding-left:1.15em}
-.cd li{margin:.3em 0}
-.cd li::marker{color:var(--acc)}
-.cd .eyebrow{margin-bottom:14px}
-/* 아래 다섯은 <p>라서 .cd 를 붙여야 .cd p(문단 여백)를 이긴다 — 안 붙이면 설계한 여백이 전부 1.25em으로 덮인다 */
-.cd .cd-state{font-size:clamp(26px,2.33vw,47px);font-weight:800;color:var(--fg);letter-spacing:-.025em;line-height:1.3;margin:0 0 .9em}
-.cd .cd-sub{font-size:clamp(24px,1.95vw,36px);font-weight:800;color:var(--fg);letter-spacing:-.02em;line-height:1.2;margin:2.2em 0 .6em}
-.cd-sub small{font-family:var(--disp);font-size:.4em;color:var(--mute);letter-spacing:.12em;margin-left:.5em;font-weight:500;vertical-align:.3em}
-.cd section{margin-top:clamp(72px,7vw,136px)}
-.cd h2{font-size:clamp(44px,7vw,100px);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--fg);margin:0 0 .68em;scroll-margin-top:calc(var(--nav) + 40px)}
-.cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3.3vw,64px) 8%;margin:1.6em 0 2.4em}
-.cd-grid.g3{grid-template-columns:repeat(3,1fr);gap:28px 5%}
-.cd-cell{min-width:0;color:var(--fg2)}
-a.cd-cell{display:block;color:var(--fg2)}
-a.cd-cell:hover h3{color:var(--acc)}
-.cd-cell h3{font-size:clamp(36px,2.5vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.03em;color:var(--fg);margin:0 0 .3em;transition:color .15s}
-.cd-grid.g3 h3{font-size:clamp(22px,1.6vw,32px);letter-spacing:-.025em;line-height:1.2;margin-bottom:.45em}
-.cd-cell h3 small{font-family:var(--disp);font-size:.32em;color:var(--mute);letter-spacing:.12em;margin-left:.45em;font-weight:500;vertical-align:.35em;white-space:nowrap}
-.cd-cell h3 small.blk{display:block;margin:.45em 0 0;vertical-align:baseline}   /* 긴 영문 부제(2원칙)는 제목 줄바꿈과 엉키지 않게 아래 줄로 */
-.cd-cell h3 .n{font-family:var(--disp);font-size:.4em;color:var(--acc);letter-spacing:.1em;margin-right:.35em;vertical-align:.45em;font-weight:600}
-.cd-cell p{margin:0 0 .6em;line-height:1.6}
-.cd-cell ul{margin:0;padding-left:1.1em;font-size:.94em;line-height:1.6}
-.cd-cell li{margin:.3em 0}
-.cd-cell .def{color:var(--fg);font-weight:600}
-.cd .cd-group{font-family:var(--disp);letter-spacing:.14em;color:var(--mute);font-size:12px;line-height:1;margin:2.4em 0 -1em}
-.cd .cd-shout{font-size:clamp(44px,8vw,110px);font-weight:800;letter-spacing:-.045em;line-height:.98;color:var(--fg);margin:.2em 0 .35em}
-.cd-shout span{color:var(--acc)}
-.cd .cd-quote{font-size:clamp(26px,2.43vw,35px);font-weight:800;line-height:1.7;letter-spacing:-.02em;color:var(--fg);margin:1.6em 0 1.8em}
-.cd-quote small{display:block;font-family:var(--disp);font-size:13px;font-weight:500;color:var(--mute);letter-spacing:.12em;line-height:1.5;margin-top:.8em}
-.cd .btns{margin-top:0}
-@media (max-width:760px){.cd-grid.g3{grid-template-columns:1fr;gap:28px}}
-@media (max-width:639px){
-  .cd-hero{padding:32px 0 72px}
-  .cd h2{text-align:center}   /* 넷플릭스도 폰에서는 장 제목만 가운데 */
-  .cd .eyebrow{text-align:center}
-  .cd-grid{grid-template-columns:1fr;gap:30px}
-  .cd-cell h3{font-size:34px}
-}
 .offices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
 .office{border-top:2px solid var(--fg);padding-top:16px}
 .office b{font-size:22px;letter-spacing:-.02em}
@@ -549,10 +499,6 @@ body.editing .cf-stage{user-select:auto;-webkit-user-select:auto;cursor:auto}
   body{background:#fff;color:#111}
   .nav,.foot,.btn,.scrollhint{display:none!important}
   body.sub main{padding-top:0}
-  .cd-hero{min-height:0;padding:24px 0 40px}
-  .cd{width:auto;font-size:12.5pt}
-  .cd-cell{break-inside:avoid}
-  .cd h2{break-after:avoid}
   .phero{border-color:#ddd}
   a{color:inherit}
 }

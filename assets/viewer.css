@@ -1,0 +1,58 @@
+/* 컬처덱 슬라이드 뷰어 — 최신 덱(16:9)을 한 장씩. site.js → viewer.js가 [data-deck] 페이지(컬처덱)에서만 불러온다.
+   데스크톱은 첫 화면에 다 든다: 슬라이드 폭 = (한 화면 − 내비 − 공사중 팻말 − 슬라이드 밖 높이) × 16/9, 칸 폭을 넘지 않게.
+   '슬라이드 밖 높이'(--dvx)는 아래 조각 높이들의 합이다 — 조각 값을 바꾸면 합도 같이 따라온다. 헤더(눈썹·제목·메타)도 같은 칸 폭에 맞춰
+   슬라이드 왼쪽 끝과 한 줄로 선다. 팻말 높이(--wiph)는 viewer.js가 실측해 넣는다(없으면 site.css의 100px/113px). */
+
+/* ---------- 기본(폰: 칸 폭 그대로, 높이 맞춤 없음) ---------- */
+.dvsec{padding:16px 0 40px;transition:opacity .35s ease}   /* viewer.js가 스타일을 받은 뒤 site.js가 건 opacity:0을 걷으면 이 전환으로 나타난다 */
+.dvsec .eyebrow{margin-bottom:8px;line-height:14px}
+.dvh{font-family:var(--disp);font-weight:600;font-size:clamp(26px,7.8vw,34px);line-height:1.15;letter-spacing:0;margin:0 0 6px;color:var(--fg)}
+.dvmeta{margin:0 0 16px;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.dv-err{color:var(--mute);font-size:15px;padding:56px 0;text-align:center}
+
+.dv-stage{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#fff;
+  box-shadow:0 0 0 1px rgba(255,255,255,.07),0 24px 70px rgba(0,0,0,.55);   /* 가는 테두리 — 어두운 장이 검은 바탕에 묻히지 않게 */
+  touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer;outline:none}
+.dv-stage:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+/* 이미지는 전부 겹쳐 두고 현재 장만 켠다. 새 장은 위에서 서서히 나타나고, 이전 장은 그 아래에 그대로 있다가 걷힌다(사이로 흰 바탕이 비치지 않게) */
+.dv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;visibility:hidden;transition:opacity .28s ease;-webkit-user-drag:none}
+.dv-img.on{opacity:1;visibility:visible}
+
+.dv-bar{margin-top:14px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.dv-bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s ease}
+
+.dv-ctl{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:18px}
+.dv-n{min-width:92px;text-align:center;font-family:var(--disp);font-weight:500;font-size:15px;line-height:1;letter-spacing:.12em;color:var(--fg2);font-variant-numeric:tabular-nums}
+.dv-btn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--fg);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:border-color .15s,background-color .15s,opacity .15s,transform .1s}
+.dv-btn svg{display:block;width:20px;height:20px}
+.dv-btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.dv-btn:active:not(:disabled){transform:scale(.94)}
+.dv-btn:disabled{opacity:.25;cursor:default}
+@media (hover:hover){.dv-btn:hover:not(:disabled){border-color:var(--fg);background:rgba(255,255,255,.06)}}
+
+/* ---------- 데스크톱·태블릿(≥640px): 첫 화면에 다 들어오게 ---------- */
+@media (min-width:640px){
+  .dvsec{
+    --dv-pt:18px;--dv-pb:20px;                                   /* 섹션 위·아래 여백 */
+    --dv-eb:14px;--dv-ebgap:8px;                                 /* 눈썹 */
+    --dv-h1:42px;--dv-h1gap:6px;--dv-meta:18px;--dv-hgap:16px;   /* 제목 줄 · 메타 줄 · 슬라이드까지 */
+    --dv-pgap:14px;--dv-bar:3px;--dv-cgap:12px;--dv-btn:44px;    /* 진행 막대 · 조작줄 */
+    --dvx:calc(var(--dv-pt) + var(--dv-eb) + var(--dv-ebgap) + var(--dv-h1) + var(--dv-h1gap) + var(--dv-meta) + var(--dv-hgap) + var(--dv-pgap) + var(--dv-bar) + var(--dv-cgap) + var(--dv-btn) + var(--dv-pb));
+    --dvw:min(100%,max(360px,calc((100svh - var(--nav) - var(--wiph,0px) - var(--dvx)) * 16 / 9)));
+    padding:var(--dv-pt) 0 var(--dv-pb);
+  }
+  .dvsec .wrap > *{width:var(--dvw);margin-left:auto;margin-right:auto}
+  .dvsec .eyebrow{height:var(--dv-eb);line-height:var(--dv-eb);margin-bottom:var(--dv-ebgap)}
+  .dvh{font-size:calc(var(--dv-h1) - 4px);line-height:var(--dv-h1);height:var(--dv-h1);white-space:nowrap;margin-bottom:var(--dv-h1gap)}
+  .dvmeta{font-size:13px;line-height:var(--dv-meta);height:var(--dv-meta);white-space:nowrap;margin-bottom:var(--dv-hgap)}
+  .dv-stage{border-radius:10px}
+  .dv-bar{margin-top:var(--dv-pgap);height:var(--dv-bar)}
+  .dv-ctl{margin-top:var(--dv-cgap);height:var(--dv-btn);gap:24px}
+}
+/* 낮은 화면(작은 노트북): 여백을 조여 슬라이드에 높이를 더 준다 */
+@media (min-width:640px) and (max-height:820px){
+  .dvsec{--dv-pt:12px;--dv-pb:14px;--dv-ebgap:6px;--dv-h1:36px;--dv-h1gap:4px;--dv-hgap:12px;--dv-pgap:10px;--dv-cgap:8px}
+}
+
+@media (prefers-reduced-motion:reduce){.dvsec,.dv-img,.dv-bar i,.dv-btn{transition:none}}
+@media print{.dv-ctl,.dv-bar{display:none}.dv-stage{box-shadow:none}}
