@@ -776,6 +776,14 @@ body.ed .theater .dvmeta{height:auto;white-space:normal;text-wrap:balance;margin
 }
 
 /* 폰 · 장단점 흰 면 */
+@media (max-width:639px){
+  /* 흰 면 — 검은 면에서는 상단 바의 검은 그림자가 밑으로 지나가는 글자를 눌러 주는데 흰 면에는 그게 없어서(검은 그림자는 그을음처럼 보여 걷었다) 글자가 로고에 그대로 겹쳤다.
+     흰 면의 위 여백 자리에 종이색 그림자를 둔다(여백 = 그림자 한 장이라 높이는 그대로). sticky라 화면 맨 위에 붙어 다니고, 흰 면 밖으로는 못 나간다.
+     ★ 음수 여백으로 자리를 없애지 말 것 — sticky는 여백 상자로 갇히는 범위를 재서, 면이 끝난 뒤 검은 면 위로 그림자가 삐져나온다 */
+  body.ed .paper::before{content:"";display:block;position:sticky;top:0;z-index:3;height:var(--sp);pointer-events:none;
+    background:linear-gradient(#f4f2ed 0%,rgba(244,242,237,.9) 50%,rgba(244,242,237,.5) 80%,rgba(244,242,237,0))}
+  body.ed .paper > .wrap{padding-top:0}
+}
 
 /* 폰 · 컬처덱 */
 /* <<< 폰 */
