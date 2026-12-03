@@ -734,6 +734,33 @@ body.ed .theater .dvmeta{height:auto;white-space:normal;text-wrap:balance;margin
 }
 
 /* 폰 · 회사 소개 */
+@media (max-width:639px){
+  /* 묶음 · 줄 목록 — 번호는 제목과 한 줄 */
+  body.ed .cell{display:grid;grid-template-columns:calc(var(--t-h3) * 1.5) minmax(0,1fr);align-items:baseline;row-gap:clamp(9px,2.6vw,11px);padding:clamp(22px,6.2vw,27px) 0 clamp(24px,6.7vw,29px)}
+  body.ed .cell:nth-child(2){padding-top:clamp(22px,6.2vw,27px)}
+  body.ed .cell:nth-last-child(2){padding-bottom:clamp(24px,6.7vw,29px)}
+  body.ed .cell .k{font-size:var(--t-h3);font-weight:500;letter-spacing:.02em;line-height:1.2}
+  body.ed .cell h3{margin:0}
+  body.ed .cell p{grid-column:1/-1}
+  body.ed .cell p,body.ed .entry p{line-height:1.72}
+  body.ed .entry{row-gap:clamp(8px,2.3vw,10px);padding:clamp(22px,6.2vw,27px) 0 clamp(24px,6.7vw,29px)}
+  body.ed .entry .k{margin-bottom:clamp(3px,.8vw,4px)}
+
+  /* 연표 — 연도가 크게, 그 아래 한 일 */
+  body.ed .timeline > li{row-gap:clamp(10px,3vw,13px);padding:clamp(22px,6.2vw,27px) 0 clamp(20px,5.6vw,24px)}
+  body.ed .timeline b{font-size:clamp(40px,12.3vw,54px);line-height:.92}
+  body.ed .timeline ul{font-size:var(--t-body);line-height:1.55}
+  body.ed .timeline li ul li{padding:.34em 0}
+
+  /* 오피스 — 이름 옆에 지도, 사이엔 가는 선 */
+  body.ed .offices{grid-template-columns:minmax(0,1fr);gap:0}
+  body.ed .office{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;border-top:1px solid var(--rule);padding:clamp(20px,5.6vw,25px) 0}
+  body.ed .office:first-child{border-top:0;padding-top:0}
+  body.ed .office:last-child{padding-bottom:0}
+  body.ed .office b{grid-column:1;padding:0}
+  body.ed .office small{grid-column:1/-1;margin-top:clamp(8px,2.3vw,10px)}
+  body.ed .office a{grid-column:2;grid-row:1;margin:-13px 0;padding:13px 0 13px 18px;-webkit-tap-highlight-color:transparent}
+}
 
 /* 폰 · 장단점 */
 
