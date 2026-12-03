@@ -719,6 +719,19 @@ body.ed .theater .dvmeta{height:auto;white-space:normal;text-wrap:balance;margin
 }
 
 /* 폰 · 창업자 이야기 */
+@media (max-width:639px){
+  body.ed .story .lead{line-height:1.82}
+  body.ed .story .lead + .lead{margin-top:1.05em}
+  /* 이름 장면 — 폰에서는 세로셈: 위에서 아래로 더해져 이름이 된다 */
+  body.ed .name-eq{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;justify-content:stretch;gap:0;
+    font-size:clamp(44px,14vw,62px);line-height:1.2;margin:clamp(26px,7.2vw,32px) 0 clamp(34px,9.7vw,44px)}
+  body.ed .name-eq > i{grid-column:1;padding-right:.34em}
+  body.ed .name-eq > span{grid-column:2;display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px}
+  body.ed .name-eq small{margin:0;font-size:clamp(12.5px,3.4vw,15px);white-space:nowrap}
+  body.ed .name-eq > i:last-of-type,body.ed .name-eq > span:last-child{border-top:1px solid var(--fg);margin-top:.12em;padding-top:.1em}
+  body.ed .vow{font-size:clamp(23px,6.9vw,31px);line-height:1.36;margin-top:clamp(40px,11.3vw,50px)}
+  body.ed .vow small{margin-top:1.1em}
+}
 
 /* 폰 · 회사 소개 */
 
