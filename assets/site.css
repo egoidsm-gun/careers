@@ -786,6 +786,16 @@ body.ed .theater .dvmeta{height:auto;white-space:normal;text-wrap:balance;margin
 }
 
 /* 폰 · 컬처덱 */
+@media (max-width:639px){
+  /* 컬처덱 — 글 아래 덱. 쪽수는 왼쪽에 크게, 화살표는 오른쪽(엄지 쪽). 슬라이드를 누르면 크게 보기(viewer.js) */
+  body.ed .theater .th-text h1{line-height:1.1;letter-spacing:-.05em}
+  body.ed .theater .th-text .lead{line-height:1.72;margin-top:clamp(20px,5.7vw,25px)}
+  body.ed .theater{padding-top:clamp(34px,10.3vw,46px);padding-bottom:clamp(48px,13.8vw,60px)}
+  body.ed .theater .dvmeta{margin:clamp(14px,4.1vw,18px) 0 clamp(18px,5.1vw,22px);font-size:clamp(12.5px,3.3vw,14px)}
+  body.ed .theater .dv-ctl{justify-content:flex-start;gap:10px;margin-top:14px}
+  body.ed .theater .dv-n{order:-1;margin-right:auto;min-width:0;text-align:left;font-size:clamp(20px,5.6vw,24px);letter-spacing:.06em;color:var(--fg)}
+  body.ed .theater .dv-btn{width:48px;height:48px}
+}
 /* <<< 폰 */
 
 /* QA(2026-09-18, careers-qa): 가로·세로 둘 다 짧은 화면(랜드스케이프 폰 등)에서 문서 끝까지 스크롤하면 승선 버튼이
