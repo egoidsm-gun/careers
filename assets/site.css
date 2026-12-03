@@ -645,10 +645,6 @@ body.ed .face .entry p{grid-column:span 6;margin:0;font-size:clamp(16px,1.1vw,22
   body.ed .face .entry h3,body.ed .face .entry p{grid-column:1}
   body.ed .face .entry .k{font-size:var(--t-label);font-weight:600;letter-spacing:.14em}
 }
-body.ed .paper{background:#f4f2ed;color:#0b0b0c;--fg:#0b0b0c;--fg2:#34322e;--mute:#6f6b63;--acc:#0b0b0c;--rule:rgba(11,11,12,.22)}
-body.ed .paper > .wrap{padding-top:var(--sp)}
-body.ed .paper > .wrap::before,body.ed .paper + .sec > .wrap::before{display:none}
-body.ed .paper + .sec > .wrap{padding-top:var(--sp)}
 body.ed .closer .blunt{font-size:clamp(26px,4.6vw,92px);line-height:1.14;letter-spacing:-.045em;max-width:none;margin:0}
 body.ed .closer .blunt span{display:block}
 body.ed .closer .btns{margin-top:clamp(32px,3.4vw,68px)}
@@ -691,10 +687,6 @@ body.ed .theater .dvmeta{height:auto;white-space:normal;text-wrap:balance;margin
   body.ed main .btn{height:clamp(50px,3vw,60px);padding:0 clamp(24px,1.5vw,30px);font-size:clamp(16px,.95vw,19px)}
   body.ed .closer .btn{height:clamp(50px,3.6vw,72px);padding:0 clamp(24px,2vw,40px);font-size:clamp(16px,1.15vw,23px)}
 }
-
-/* ---------- 밝은 면 위에서는 상단 바의 검은 그림자를 걷는다(site.js가 .on-paper를 붙인다) ---------- */
-.nav::before{transition:opacity .25s ease}
-.nav.on-paper::before{opacity:0}
 
 /* ================================================================
    폰(≤639px) — 방문자 열에 아홉은 폰으로 본다. 이 화면이 기준이다.
@@ -787,16 +779,6 @@ body.ed .theater .dvmeta{height:auto;white-space:normal;text-wrap:balance;margin
   body.ed .face .entry p{grid-column:1/-1;line-height:1.72}
   body.ed .closer .blunt{font-size:clamp(24px,7.4vw,33px);line-height:1.24}
   body.ed .closer .btns{margin-top:clamp(28px,8.2vw,36px)}
-}
-
-/* 폰 · 장단점 흰 면 */
-@media (max-width:639px){
-  /* 흰 면 — 검은 면에서는 상단 바의 검은 그림자가 밑으로 지나가는 글자를 눌러 주는데 흰 면에는 그게 없어서(검은 그림자는 그을음처럼 보여 걷었다) 글자가 로고에 그대로 겹쳤다.
-     흰 면의 위 여백 자리에 종이색 그림자를 둔다(여백 = 그림자 한 장이라 높이는 그대로). sticky라 화면 맨 위에 붙어 다니고, 흰 면 밖으로는 못 나간다.
-     ★ 음수 여백으로 자리를 없애지 말 것 — sticky는 여백 상자로 갇히는 범위를 재서, 면이 끝난 뒤 검은 면 위로 그림자가 삐져나온다 */
-  body.ed .paper::before{content:"";display:block;position:sticky;top:0;z-index:3;height:var(--sp);pointer-events:none;
-    background:linear-gradient(#f4f2ed 0%,rgba(244,242,237,.9) 50%,rgba(244,242,237,.5) 80%,rgba(244,242,237,0))}
-  body.ed .paper > .wrap{padding-top:0}
 }
 
 /* 폰 · 컬처덱 */

@@ -268,15 +268,3 @@
     if (location.hash !== '#edit' && !matchMedia('(prefers-reduced-motion: reduce)').matches) setPlay(true);
   })();
 })();
-
-/* 밝은 면(.paper) 위에서는 상단 바의 검은 그림자를 걷는다 — 흰 바탕에 그을음처럼 보이지 않게 */
-(function () {
-  var nav = document.getElementById('nav'), papers = document.querySelectorAll('.paper');
-  if (!nav || !papers.length) return;
-  function upd() {
-    var h = nav.offsetHeight, on = false;
-    for (var i = 0; i < papers.length; i++) { var r = papers[i].getBoundingClientRect(); if (r.top < h * .6 && r.bottom > h * .4) on = true; }
-    nav.classList.toggle('on-paper', on);
-  }
-  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-})();
