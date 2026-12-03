@@ -49,5 +49,29 @@
   .dvsec{--dv-air:14px;--dv-hgap:12px;--dv-pgap:10px;--dv-cgap:8px}
 }
 
+/* ---------- 크게 보기(폰) — viewer.js가 폰에서만 켠다 ----------
+   폰 세로에서는 슬라이드가 340px쯤이라 본문 글자를 읽을 수 없다. 슬라이드를 누르면 화면을 꽉 채우고,
+   세로로 든 폰이면 90° 돌려 보여 준다(.rot) — 폰을 눕히면 가로로 가득. 상자 크기는 viewer.js가 화면에 맞춰 적는다. */
+.dv-zoom{display:none;position:absolute;right:8px;bottom:8px;z-index:99990;width:34px;height:34px;border-radius:50%;background:rgba(11,11,12,.62);color:#fff;align-items:center;justify-content:center;pointer-events:none}
+.dv-zoom svg{display:block;width:17px;height:17px}
+.dv-touch .dv-zoom{display:flex}
+.dv-ph{aspect-ratio:16/9}
+.dvmeta .for-touch,.dv-touch .dvmeta .for-pc{display:none}
+.dv-touch .dvmeta .for-touch{display:inline}
+.dvf{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2000;background:#000;display:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
+html.dvf-on .dvf{display:block}
+html.dvf-on,html.dvf-on body{overflow:hidden;overscroll-behavior:none}
+.dvf-box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.dvf.rot .dvf-box{transform:translate(-50%,-50%) rotate(90deg)}
+.dvf .dv-stage{position:absolute;top:0;right:0;bottom:0;left:0;aspect-ratio:auto;border-radius:0;box-shadow:none;background:#000;touch-action:pan-x pan-y pinch-zoom;outline:none}
+.dvf .dv-zoom{display:none}
+.dvf-x,.dvf-n{position:absolute;top:10px;z-index:99991;background:rgba(11,11,12,.62);color:#fff}
+.dvf-x{right:10px;width:44px;height:44px;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dvf-x svg{display:block;width:20px;height:20px}
+.dvf-x:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dvf-n{left:10px;height:30px;padding:0 12px;border-radius:15px;font-family:var(--disp);font-weight:500;font-size:13px;line-height:30px;letter-spacing:.1em;font-variant-numeric:tabular-nums;pointer-events:none}
+.dvf.wide .dvf-n{left:0;width:var(--dvm);height:44px;padding:0;border-radius:0;background:none;line-height:44px;text-align:center}
+.dvf.wide .dvf-x{right:calc((var(--dvm) - 44px) / 2)}
+
 @media (prefers-reduced-motion:reduce){.dvsec,.dv-img,.dv-bar i,.dv-btn{transition:none}}
 @media print{.dv-ctl,.dv-bar{display:none}.dv-stage{box-shadow:none}}
