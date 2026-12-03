@@ -763,6 +763,17 @@ body.ed .theater .dvmeta{height:auto;white-space:normal;text-wrap:balance;margin
 }
 
 /* 폰 · 장단점 */
+@media (max-width:639px){
+  /* 장단점 — 면 제목이 포스터처럼 크게, 번호는 제목과 한 줄 */
+  body.ed .h2.xl{font-size:clamp(52px,16.4vw,72px);line-height:1;letter-spacing:-.055em;margin-bottom:clamp(26px,7.7vw,34px)}
+  body.ed .face .entry{grid-template-columns:calc(var(--t-h3) * 1.5) minmax(0,1fr);column-gap:0;row-gap:clamp(9px,2.6vw,11px);align-items:baseline;padding:clamp(22px,6.2vw,27px) 0 clamp(24px,6.7vw,29px)}
+  body.ed .face .entry:first-child{padding-top:clamp(22px,6.2vw,27px)}
+  body.ed .face .entry .k{grid-column:1;font-size:var(--t-h3);font-weight:500;letter-spacing:.02em;line-height:1.2;margin:0}
+  body.ed .face .entry h3{grid-column:2}
+  body.ed .face .entry p{grid-column:1/-1;line-height:1.72}
+  body.ed .closer .blunt{font-size:clamp(24px,7.4vw,33px);line-height:1.24}
+  body.ed .closer .btns{margin-top:clamp(28px,8.2vw,36px)}
+}
 
 /* 폰 · 장단점 흰 면 */
 
