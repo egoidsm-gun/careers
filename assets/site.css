@@ -86,6 +86,20 @@ h1,h2,h3,h4{margin:0;letter-spacing:-.02em;line-height:1.15}
   .menu li>a{font-size:clamp(9px,2.85vw,12px);letter-spacing:.02em}
   .nav-cta{padding:0 clamp(7px,2.6vw,12px);font-size:clamp(9px,2.85vw,12px);letter-spacing:.03em}
 }
+/* 폰: 누르는 범위 — 모양은 그대로 두고 손가락이 닿는 자리만 넓힌다(알약 항목은 높이 33px, 로고는 17px라 엄지로 누르기 좁았다 → 44px 이상).
+   투명한 ::after가 바 높이 안에서만 늘어나서 본문 터치는 뺏지 않는다. 알약 항목끼리는 사이 간격을 절반씩 나눠 갖는다. 편집 모드에서는 끈다(글자 사이에 커서를 놓아야 해서).
+   로고는 1179px까지(가로로 든 폰·태블릿에서도 높이가 28px뿐이다). 알약 항목은 639px까지만 — 그 위에서는 이미 42px이고, 넓히면 마우스로 드롭다운이 열리는 범위까지 달라진다 */
+@media (max-width:1179px){
+  .nav .logo{position:relative}
+  .nav .logo::after{content:"";position:absolute;left:-12px;right:-4px;top:50%;height:max(44px,calc(var(--nav) - 8px));transform:translateY(-50%)}
+  body.editing .nav .logo::after{display:none}
+}
+@media (max-width:639px){
+  .nav .menu li>a,.nav .nav-cta{position:relative}
+  .nav .menu li>a::after,.nav .nav-cta::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(44px,calc(var(--nav) - 8px));transform:translateY(-50%)}
+  .nav .menu li>a::after{left:calc(clamp(8px,3vw,16px) / -2);right:calc(clamp(8px,3vw,16px) / -2)}
+  body.editing .nav .menu li>a::after,body.editing .nav .nav-cta::after{display:none}
+}
 
 /* ---------- 홈: 출항 (아이덴트 → 별 → 거대 글자 → 스크롤 핀) ---------- */
 body.sub main{padding-top:var(--nav)}
