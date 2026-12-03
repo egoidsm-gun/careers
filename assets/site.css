@@ -682,6 +682,53 @@ body.ed .theater .dvmeta{height:auto;white-space:normal;text-wrap:balance;margin
 .nav::before{transition:opacity .25s ease}
 .nav.on-paper::before{opacity:0}
 
+/* ================================================================
+   폰(≤639px) — 방문자 열에 아홉은 폰으로 본다. 이 화면이 기준이다.
+   한 기둥 · 글자는 화면 폭을 따라간다(360·390·430에서 같은 자리에서 줄이 바뀐다) · 누르는 것은 엄지 크기(44px 이상) · 버튼은 화면 폭.
+   ================================================================ */
+/* 폰 · 공통 — 글자 크기·여백·표지·구간 머리·버튼 */
+@media (max-width:639px){
+  body.ed{
+    --t-hero:clamp(33px,10.4vw,46px);
+    --t-h2:clamp(26px,7.7vw,34px);
+    --t-h3:clamp(20px,5.5vw,24px);
+    --t-lead:clamp(16.5px,4.4vw,19px);
+    --t-body:clamp(16px,4.1vw,17.5px);
+    --t-label:clamp(12px,3.2vw,13.5px);
+    --sp:clamp(64px,18.5vw,80px);
+    --top:clamp(26px,7.2vw,32px);
+    --ebgap:clamp(13px,3.6vw,16px);
+  }
+  body.ed main p{text-wrap:pretty}
+
+  /* 표지 — 첫 화면에 제목과 소개글이 다 들어온다 */
+  body.ed .phero{padding:clamp(34px,10.3vw,46px) 0 clamp(50px,14.4vw,62px)}
+  body.ed .phero h1{line-height:1.1;letter-spacing:-.05em}
+  body.ed .phero .lead{line-height:1.72;margin-top:clamp(20px,5.7vw,25px)}
+
+  /* 구간 머리 */
+  body.ed .h2{line-height:1.17}
+  body.ed .sec > .wrap > .rail{margin-bottom:clamp(26px,7.7vw,34px)}
+  body.ed .rail .lead{font-size:var(--t-body);line-height:1.72;margin-top:clamp(16px,4.6vw,20px)}
+
+  /* 버튼 — 화면 폭, 엄지 크기 */
+  body.ed main .btns{flex-direction:column;flex-wrap:nowrap;gap:10px;margin-top:clamp(28px,8.2vw,36px)}
+  body.ed main .btn,body.ed .closer .btn{width:100%;height:clamp(54px,14.9vw,62px);padding:0 clamp(18px,5.1vw,22px);font-size:clamp(16px,4.3vw,18.5px);-webkit-tap-highlight-color:transparent}
+  body.ed main .btn.arrow{justify-content:space-between}
+  body.ed main .btn:active{transform:scale(.985)}
+}
+
+/* 폰 · 창업자 이야기 */
+
+/* 폰 · 회사 소개 */
+
+/* 폰 · 장단점 */
+
+/* 폰 · 장단점 흰 면 */
+
+/* 폰 · 컬처덱 */
+/* <<< 폰 */
+
 /* QA(2026-09-18, careers-qa): 가로·세로 둘 다 짧은 화면(랜드스케이프 폰 등)에서 문서 끝까지 스크롤하면 승선 버튼이
    고정 내비 밑으로 들어가 절반이 가려지고 클릭도 내비가 가로챘다 — 원인은 버튼-푸터 간격이 아니라 (내비 높이 + 버튼
    높이 + 푸터 높이)가 이미 화면 높이보다 큰 것이었다(실측: 812×375에서 버튼의 76%가 가려지고 elementFromPoint로
