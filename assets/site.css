@@ -514,6 +514,174 @@ body.editing .cf-stage{user-select:auto;-webkit-user-select:auto;cursor:auto}
   a{color:inherit}
 }
 
+/* ================================================================
+   egoidsm 탭 네 페이지(창업자 이야기·회사 소개·장단점·컬처덱) — 에디토리얼 틀  body.ed
+   상자(카드) 없이 큰 글자 · 가는 선 · 왼쪽 제목/오른쪽 내용. 글자 크기는 화면 폭을 따라가고 2000px에서 멈춘다.
+   ================================================================ */
+body.ed{
+  --gut:clamp(24px,6vw,120px);
+  --cg:clamp(16px,1.6vw,32px);
+  --t-hero:clamp(36px,6.8vw,136px);
+  --t-h2:clamp(28px,3.4vw,68px);
+  --t-h3:clamp(21px,2vw,40px);
+  --t-lead:clamp(17px,1.25vw,25px);
+  --t-body:clamp(16px,1vw,20px);
+  --t-label:clamp(12px,.8vw,16px);
+  --sp:clamp(64px,7vw,140px);
+  --top:clamp(28px,3vw,60px);
+  --rule:rgba(255,255,255,.16);
+  --eb:var(--t-label);--ebgap:clamp(16px,1.4vw,28px);
+}
+body.ed main .wrap,body.ed .foot .wrap{max-width:2000px;padding-left:var(--gut);padding-right:var(--gut)}
+
+/* ---------- 표지(히어로): 큰 제목 왼쪽, 소개글은 오른쪽 아래 ---------- */
+body.ed .phero{padding:clamp(48px,12svh,140px) 0 clamp(44px,5vw,100px);border:0}
+body.ed .phero .wrap{display:grid;grid-template-columns:minmax(0,1fr)}
+body.ed .phero h1{font-size:var(--t-hero);line-height:1.03;letter-spacing:-.045em;margin:0}
+body.ed .phero .lead{font-size:var(--t-lead);line-height:1.65;max-width:34em;margin:clamp(22px,2vw,32px) 0 0}
+@media (max-width:1179px){body.ed .phero{padding-top:clamp(36px,7vw,72px)}}
+@media (min-width:1180px){
+  body.ed .phero .wrap{grid-template-columns:minmax(0,1fr) clamp(340px,29vw,560px);column-gap:clamp(40px,4vw,80px);align-items:end}
+  body.ed .phero .eyebrow{grid-column:1/-1}
+  body.ed .phero .lead{margin:0 0 .4em}
+}
+
+/* ---------- 구간: 위에 가는 선 · 왼쪽 제목(읽는 동안 붙어 있다) · 오른쪽 내용 ---------- */
+body.ed .sec{padding:0;border:0}
+body.ed .sec + .sec{border:0}
+body.ed .sec > .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--cg);padding-bottom:var(--sp)}
+body.ed .sec > .wrap::before{content:"";grid-column:1/-1;height:1px;background:var(--rule);margin-bottom:var(--top)}
+body.ed .sec > .wrap > *{grid-column:1/-1;min-width:0}
+body.ed .sec > .wrap > .rail{grid-column:1/span 5;align-self:start;position:sticky;top:calc(var(--nav) + 32px)}
+body.ed .sec > .wrap > .body{grid-column:6/-1}
+body.ed .h2{font-size:var(--t-h2);line-height:1.12;letter-spacing:-.04em;margin:0;text-wrap:balance}
+body.ed .rail .lead{font-size:clamp(16.5px,1.15vw,23px);line-height:1.65;max-width:30em;margin:clamp(18px,1.8vw,36px) 0 0}
+@media (max-width:1023px){
+  body.ed .sec > .wrap > .rail,body.ed .sec > .wrap > .body{grid-column:1/-1}
+  body.ed .sec > .wrap > .rail{position:static;margin-bottom:clamp(28px,5vw,44px)}
+}
+
+/* ---------- 묶음(2열) — 상자 없이, 둘째 줄부터 가는 선 ---------- */
+body.ed .k{font-family:var(--disp);font-weight:600;letter-spacing:.14em;color:var(--acc);font-size:var(--t-label);line-height:1}
+body.ed .cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--cg) * 2)}
+body.ed .cell{border-top:1px solid var(--rule);padding:clamp(24px,2.2vw,44px) 0 clamp(28px,2.6vw,52px)}
+body.ed .cell:nth-child(-n+2){border-top:0;padding-top:.3em}
+body.ed .cell:nth-last-child(-n+2){padding-bottom:0}
+body.ed .cell h3{font-size:var(--t-h3);letter-spacing:-.03em;font-weight:800;line-height:1.2;margin:clamp(12px,1.1vw,22px) 0 clamp(10px,.9vw,18px)}
+body.ed .cell p{margin:0;color:var(--fg2);font-size:var(--t-body);line-height:1.7}
+@media (max-width:600px){
+  body.ed .cells{grid-template-columns:minmax(0,1fr)}
+  body.ed .cell:nth-child(2){border-top:1px solid var(--rule);padding-top:clamp(24px,2.2vw,44px)}
+  body.ed .cell:nth-last-child(2){padding-bottom:clamp(28px,2.6vw,52px)}
+}
+
+/* ---------- 줄 목록 — 제목 · 설명이 한 줄에, 사이엔 가는 선 ---------- */
+body.ed .entry{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:calc(var(--cg) * 2);align-items:start;border-top:1px solid var(--rule);padding:clamp(24px,2.3vw,46px) 0}
+body.ed .entry:first-child{border-top:0;padding-top:.3em}
+body.ed .entry:last-child{padding-bottom:0}
+body.ed .entry .k{grid-column:1/-1;margin-bottom:clamp(12px,1.1vw,22px)}
+body.ed .entry h3{font-size:var(--t-h3);letter-spacing:-.03em;font-weight:800;line-height:1.2;margin:0}
+body.ed .entry p{margin:.25em 0 0;color:var(--fg2);font-size:var(--t-body);line-height:1.7}
+@media (max-width:1279px){body.ed .entry{grid-template-columns:minmax(0,1fr);row-gap:10px}body.ed .entry .k{margin-bottom:4px}}
+
+/* ---------- 연표 — 큰 연도 ---------- */
+body.ed .timeline{border:0}
+body.ed .timeline > li{grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:0 var(--cg);padding:clamp(18px,1.9vw,38px) 0;border:0;border-top:1px solid var(--rule);align-items:start}
+body.ed .timeline > li:first-child{border-top:0;padding-top:0}
+body.ed .timeline > li:last-child{padding-bottom:0}
+body.ed .timeline b{font-size:var(--t-h2);font-weight:500;color:var(--fg);letter-spacing:.01em;line-height:.95}
+body.ed .timeline ul{list-style:none;padding:0;color:var(--fg2);font-size:clamp(16px,1.1vw,22px);line-height:1.55}
+body.ed .timeline li ul li{display:block;padding:.3em 0}
+@media (max-width:700px){body.ed .timeline > li{grid-template-columns:minmax(0,1fr);row-gap:8px}}
+
+/* ---------- 오피스 ---------- */
+body.ed .offices{margin:0;gap:clamp(28px,3vw,56px) var(--cg)}
+body.ed .office{border:0;padding:0}
+body.ed .office b{display:block;font-size:var(--t-h3);letter-spacing:-.03em;line-height:1.2;padding-top:.15em}
+body.ed .office small{font-size:var(--t-body);line-height:1.65;margin-top:clamp(10px,.9vw,18px)}
+body.ed .office a{font-size:var(--t-body);margin-top:clamp(12px,1vw,20px)}
+
+/* ---------- 창업자 이야기: 장(章) + 이름 장면 ---------- */
+@media (min-width:1024px){body.ed .story .body{padding-top:calc(var(--t-label) + var(--ebgap) + .1em)}}
+body.ed .story .lead{font-size:var(--t-lead);line-height:1.85;max-width:34em;margin:0;color:var(--fg2)}
+body.ed .story .lead + .lead{margin-top:1.15em}
+body.ed .name-eq{font-size:clamp(38px,8.3vw,166px);justify-content:space-between;gap:.2em .2em;margin:clamp(36px,4vw,80px) 0 clamp(44px,4.6vw,92px)}
+body.ed .name-eq small{font-size:max(13px,.125em);margin-top:2.1em}
+body.ed .story .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cg) calc(var(--cg) * 3)}
+body.ed .story .two > .lead + .lead{margin-top:0}
+@media (max-width:899px){body.ed .story .two{grid-template-columns:minmax(0,1fr)}body.ed .name-eq{justify-content:flex-start;gap:.15em .45em}}
+body.ed .vow{font-size:clamp(22px,2.5vw,50px);line-height:1.34;letter-spacing:-.035em;margin:clamp(40px,4vw,80px) 0 0;text-wrap:balance}
+body.ed .vow small{font-size:var(--t-body);margin-top:1.2em;font-weight:600}
+
+/* ---------- 장단점: 좋은 점은 검은 면, 안 좋은 점은 흰 면 ---------- */
+body.ed .h2.xl{font-size:clamp(32px,5.2vw,104px);line-height:1;letter-spacing:-.045em;margin-bottom:clamp(28px,3.2vw,64px)}
+body.ed .face .entry{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--cg);align-items:baseline;padding:clamp(22px,2.1vw,42px) 0}
+body.ed .face .entry:first-child{border-top:1px solid var(--rule);padding-top:clamp(22px,2.1vw,42px)}
+body.ed .face .entry:last-child{padding-bottom:0}
+body.ed .face .entry .k{grid-column:span 1;margin:0;font-size:var(--t-h3);font-weight:500;letter-spacing:.02em;line-height:1.2}
+body.ed .face .entry h3{grid-column:span 5}
+body.ed .face .entry p{grid-column:span 6;margin:0;font-size:clamp(16px,1.1vw,22px)}
+@media (max-width:1279px){
+  body.ed .face .entry{grid-template-columns:minmax(0,1fr) minmax(0,11fr);row-gap:10px}
+  body.ed .face .entry h3{grid-column:2}
+  body.ed .face .entry p{grid-column:2}
+}
+@media (max-width:600px){
+  body.ed .face .entry{grid-template-columns:minmax(0,1fr)}
+  body.ed .face .entry h3,body.ed .face .entry p{grid-column:1}
+  body.ed .face .entry .k{font-size:var(--t-label);font-weight:600;letter-spacing:.14em}
+}
+body.ed .paper{background:#f4f2ed;color:#0b0b0c;--fg:#0b0b0c;--fg2:#34322e;--mute:#6f6b63;--acc:#0b0b0c;--rule:rgba(11,11,12,.22)}
+body.ed .paper > .wrap{padding-top:var(--sp)}
+body.ed .paper > .wrap::before,body.ed .paper + .sec > .wrap::before{display:none}
+body.ed .paper + .sec > .wrap{padding-top:var(--sp)}
+body.ed .closer .blunt{font-size:clamp(26px,4.6vw,92px);line-height:1.14;letter-spacing:-.045em;max-width:none;margin:0}
+body.ed .closer .blunt span{display:block}
+body.ed .closer .btns{margin-top:clamp(32px,3.4vw,68px)}
+body.ed .closer .btn{height:clamp(50px,3.6vw,72px);padding:0 clamp(24px,2vw,40px);font-size:clamp(16px,1.15vw,23px)}
+
+/* ---------- 컬처덱: 한 화면 상영관 (넓은 화면) — 왼쪽 덱, 오른쪽 글과 조작 ---------- */
+body.ed .theater .th-text h1{font-size:var(--t-hero);line-height:1.03;letter-spacing:-.045em;margin:0}
+body.ed .theater .th-text .lead{font-size:var(--t-lead);line-height:1.65;max-width:34em;margin:clamp(22px,2vw,32px) 0 0}
+body.ed .theater .dvmeta{height:auto;white-space:normal;text-wrap:balance;margin:clamp(16px,1.4vw,28px) 0 0}
+@media (min-width:640px) and (max-width:1279px){
+  body.ed .theater .wrap > .th-text{width:auto;margin:0 0 clamp(32px,4vw,56px)}
+}
+@media (max-width:1279px){body.ed .theater{padding-top:clamp(48px,12svh,140px)}}
+@media (max-width:1179px){body.ed .theater{padding-top:clamp(36px,7vw,72px)}}
+@media (min-width:1280px){
+  body.ed .theater{padding:0;min-height:calc(100svh - var(--nav));display:flex;align-items:center}
+  body.ed .theater .wrap{
+    --air:clamp(24px,4.4svh,56px);
+    --dvh:calc(100svh - var(--nav) - var(--air) * 2 - 20px - var(--edbar,0px));
+    --dvw:min(calc((min(100vw,2000px) - var(--gut) * 2) * .74),calc(var(--dvh) * 16 / 9));
+    --ctl:clamp(44px,3vw,60px);
+    display:grid;grid-template-columns:var(--dvw) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:clamp(32px,3.2vw,64px);
+    width:100%;padding-top:var(--air);padding-bottom:var(--air)}
+  body.ed .theater .wrap > *{width:auto;margin:0}
+  body.ed .theater .dv{display:contents}
+  body.ed .theater .dv-stage{grid-column:1;grid-row:1;height:calc(var(--dvw) * 9 / 16)}
+  body.ed .theater .dv-bar{grid-column:1;grid-row:2;margin-top:17px;height:3px}
+  body.ed .theater .th-text{grid-column:2;grid-row:1/span 3;align-self:start;padding-bottom:calc(var(--ctl) + 44px)}
+  body.ed .theater .th-text h1{font-size:clamp(30px,2.6vw,52px);line-height:1.12;letter-spacing:-.04em}
+  body.ed .theater .th-text .lead{font-size:var(--t-body);line-height:1.7;margin-top:clamp(16px,1.4vw,28px)}
+  body.ed .theater .dv-ctl{grid-column:2;grid-row:1/span 3;align-self:end;justify-content:flex-start;height:var(--ctl);gap:12px;margin:0 0 20px}
+  body.ed .theater .dv-n{order:-1;margin-right:auto;min-width:0;text-align:left;font-size:clamp(26px,2.4vw,48px);letter-spacing:.04em;color:var(--fg)}
+  body.ed .theater .dv-btn{width:var(--ctl);height:var(--ctl)}
+  body.editing.ed .theater{padding-bottom:84px}
+  body.editing.ed .theater .wrap{--edbar:84px}
+}
+
+/* ---------- 버튼: 넓은 화면에서 글자와 같이 커진다 ---------- */
+@media (min-width:1180px){
+  body.ed main .btn{height:clamp(50px,3vw,60px);padding:0 clamp(24px,1.5vw,30px);font-size:clamp(16px,.95vw,19px)}
+  body.ed .closer .btn{height:clamp(50px,3.6vw,72px);padding:0 clamp(24px,2vw,40px);font-size:clamp(16px,1.15vw,23px)}
+}
+
+/* ---------- 밝은 면 위에서는 상단 바의 검은 그림자를 걷는다(site.js가 .on-paper를 붙인다) ---------- */
+.nav::before{transition:opacity .25s ease}
+.nav.on-paper::before{opacity:0}
+
 /* QA(2026-09-18, careers-qa): 가로·세로 둘 다 짧은 화면(랜드스케이프 폰 등)에서 문서 끝까지 스크롤하면 승선 버튼이
    고정 내비 밑으로 들어가 절반이 가려지고 클릭도 내비가 가로챘다 — 원인은 버튼-푸터 간격이 아니라 (내비 높이 + 버튼
    높이 + 푸터 높이)가 이미 화면 높이보다 큰 것이었다(실측: 812×375에서 버튼의 76%가 가려지고 elementFromPoint로
