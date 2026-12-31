@@ -277,7 +277,8 @@ def main():
         out = OUT / path / 'index.html'
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page)
-        urls.append(SITE + path)
+        if not meta.get('hidden'):      # 메뉴에 걸기 전의 페이지(주소를 아는 사람만) — 사이트맵에서 뺀다
+            urls.append(SITE + path)
         built.append(str(out.relative_to(ROOT)))
 
     # 검색엔진용 sitemap.xml · robots.txt — 빌드한 페이지에서 바로 뽑으므로 페이지를 더하거나 지우면 저절로 따라온다.
