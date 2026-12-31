@@ -1,4 +1,5 @@
 /* 개척선 — 규칙(그림과 분리). 우주에 뜬 섬에 내려 보물을 챙기고, 발밑이 다 무너지기 전에 배로 돌아온다.
+   목표: 섬 열 개를 지나 '우주의 끝'에서 별을 들고 돌아오면 끝. 떨어져도 배에 실은 금화는 남고, 그 돈으로 배를 키워 다음엔 더 멀리 간다.
    핵심 규칙 하나: 밟은 땅은 무너진다. 그래서 왔던 길로는 못 돌아가고, 하나 더 챙길수록 돌아갈 길이 줄어든다.
    여기에는 THREE도 DOM도 없다 → 봇으로 수천 판 돌려 난이도를 잰다. */
 export const TAU = Math.PI * 2, R = .6, SQ = Math.sqrt(3);
@@ -9,14 +10,23 @@ export function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = 
 export const K = {
   SPEED: 5.2, ACC: 15, ICE: 2.7,           // 달리기(초당) · 따라붙는 빠르기 · 얼음에서
   HOP: 1.62, HOPUP: .62,                    // 빈자리를 뛰어넘는 거리 · 장화 하나당
-  D0: 2.4, DT: 2.6, DMIN: .3, DUP: .17,      // 밟고 나서 무너질 때까지(첫 섬) · 몇 섬 만에 확 줄어드나 · 하한 · 모자 하나당
+  D0: 2.4, DT: 2.3, DMIN: .3, DUP: .17,      // 밟고 나서 무너질 때까지(첫 섬) · 몇 섬 만에 확 줄어드나 · 하한 · 모자 하나당
   W0: 1.1, WT: 3.6, WMAX: 4.9,                // 보물을 집은 뒤 뒤쪽부터 무너져 오는 속도(첫 섬 · 빨라지는 정도 · 상한)
   SAVE: .6, CHAIN: .06,                       // 발밑이 꺼졌을 때 앞쪽 몇 라디안까지 살려 주나 · 여섯째 섬부터 옆으로 번지는 정도
-  PICK: .62, MAG: 1.35
+  PICK: .62, MAG: 1.35,
+  USP: .045, UHOP: .17, KEEP: .5,           // 배 키우기 — 신발 한 단계의 빠르기·뛰는 거리 · 떨어졌을 때 그 섬에서 건지는 몫
+  QUAKE: 5                                // 우주의 끝: 별을 집은 뒤 1초에 아무 데나 금 가는 칸 수
 };
+export const LAST = 10;                     // 마지막 섬 = 우주의 끝
+/* 항구에서 금화로 키우는 것 셋 — 한 번 사면 계속 남는다(상자의 유물은 그 항해에서만). p: 단계별 값 */
+export const UP = [
+  { id: 'shoes', n: '신발', t: '더 빠르고 멀리 뛰어요', p: [80, 200, 420, 800] },
+  { id: 'rope', n: '밧줄', t: '떨어져도 살아나요', p: [110, 320, 760] },
+  { id: 'sail', n: '돛', t: '더 먼 섬에서 출발해요', p: [150, 300, 520, 850] }
+];
 export const BIOMES = ['grass', 'sand', 'mush', 'ice', 'lava'];      // 황금 섬(gold)은 따로 — 네 번째 섬부터 가끔 나온다
-export const BNAME = { grass: '풀 섬', sand: '모래 섬', mush: '버섯 섬', ice: '얼음 섬', lava: '용암 섬', gold: '황금 섬' };
-export const BHINT = { grass: '', sand: '가위표를 밟아 보세요', mush: '버섯을 밟으면 멀리 튀어요', ice: '미끄러워요', lava: '땅이 옆으로도 무너져요', gold: '마음껏 챙기세요' };
+export const BNAME = { grass: '풀 섬', sand: '모래 섬', mush: '버섯 섬', ice: '얼음 섬', lava: '용암 섬', gold: '황금 섬', end: '우주의 끝' };
+export const BHINT = { grass: '', sand: '가위표를 밟아 보세요', mush: '버섯을 밟으면 멀리 튀어요', ice: '미끄러워요', lava: '땅이 옆으로도 무너져요', gold: '마음껏 챙기세요', end: '별을 들고 배로 돌아오세요' };
 /* 상자에서 나오는 유물 — 집는 순간 바로 힘이 생긴다. w: 나올 확률, max: 겹치는 수 */
 export const RELICS = [
   { id: 'boots', n: '바람 장화', t: '더 멀리 뛰어요', w: 10, max: 3 },
@@ -68,8 +78,8 @@ const walk = (o, to) => { const p = [to]; while (o.prev.has(p[0])) p.unshift(o.p
 
 export function makeIsland(L, seed, forced) {
   for (let tryN = 0; tryN < 60; tryN++) {
-    const rnd = rng(seed + tryN * 7919), lucky = L >= 4 && rng(seed * 7 + 3)() < .13, biome = forced || (lucky ? 'gold' : L <= 5 ? BIOMES[L - 1] : BIOMES[rnd() * 5 | 0]);
-    const type = L === 1 ? 'full' : L === 2 ? (rnd() < .5 ? 'full' : 'ring') : ['full', 'ring', 'isles', 'fork', 'snake'][rnd() * 5 | 0], f = shape(type, L, rnd);
+    const rnd = rng(seed + tryN * 7919), lucky = L >= 4 && L < LAST && rng(seed * 7 + 3)() < .13, biome = forced || (L === LAST ? 'end' : lucky ? 'gold' : L <= 5 ? BIOMES[L - 1] : BIOMES[rnd() * 5 | 0]);
+    const type = biome === 'end' ? (rnd() < .5 ? 'full' : 'ring') : L === 1 ? 'full' : L === 2 ? (rnd() < .5 ? 'full' : 'ring') : ['full', 'ring', 'isles', 'fork', 'snake'][rnd() * 5 | 0], f = shape(type, L, rnd);
     const T = [], I = new Map(), add = (q, r, pier) => { if (I.has(key(q, r))) return; I.set(key(q, r), T.length); T.push({ q, r, x: hx(q, r), z: hz(r), pier, s: 0, t: 0, d: 0, y: 0, vy: 0, rx: 0, rz: 0, h: pier ? 0 : (rnd() - .5) * .12, u: rnd(), n: [], f: [], it: null }); };
     [[0, 0], [0, 1], [0, 2]].forEach(p => add(p[0] - (p[1] >> 1), p[1], true));                      // 부두 — 무너지지 않는다
     for (let r = -22; r <= 0; r++) for (let q = -20; q <= 20; q++) { const x = hx(q, r), z = hz(r); if (Math.abs(x) < 7.2 && f(x, z + .3)) add(q, r, false); }
@@ -86,14 +96,14 @@ export function makeIsland(L, seed, forced) {
     const w = T.map(() => rnd()), side = rnd() < .5 ? -1 : 1, go = path(T, start, chest, i => T[i].s === 0, i => 1 + w[i] * .5 + Math.max(0, -T[i].x * side) * .35); if (!go) continue;
     const used = new Set(go.slice(1, -1)), back = path(T, chest, start, i => T[i].s === 0 && !used.has(i), i => 1 + w[i] * .5 + Math.max(0, T[i].x * side) * .3); if (!back) continue;
     const items = [], put = (i, k, v) => { if (T[i].it || T[i].pier || T[i].s) return false; const o = { k, i, x: T[i].x, z: T[i].z, v: v || 1, on: true, fly: 0, ph: rnd() * TAU }; T[i].it = o; items.push(o); return true; };
-    put(chest, 'chest'); go.concat(back).forEach((i, n) => { if (n > 1 && (n % 2 || L < 3 || rnd() < .75)) put(i, 'coin'); });
+    put(chest, biome === 'end' ? 'star' : 'chest'); go.concat(back).forEach((i, n) => { if (n > 1 && (n % 2 || L < 3 || rnd() < .75)) put(i, 'coin'); });
     if (biome === 'gold') live.forEach(i => { if (rnd() < .8) put(i, 'coin'); });
     const onway = new Set(go.concat(back)), rest = live.filter(i => !onway.has(i) && !T[i].it).sort((a, b) => (T[a].n.filter(j => j >= 0 && T[j].s === 0).length - T[b].n.filter(j => j >= 0 && T[j].s === 0).length) || rnd() - .5);
     const gems = Math.min(rest.length, 1 + (L * .55 | 0) + (biome === 'lava' ? 2 : 0) + (rnd() < .5 ? 1 : 0)); for (let i = 0; i < gems; i++) put(rest[Math.min(rest.length - 1, rnd() * rest.length * .4 | 0)], 'gem', 8);
     const free = rest.filter(i => !T[i].it).sort(() => rnd() - .5); let c = 0;
     for (let i = 0; i < Math.min(5, 2 + L * .4 | 0); i++) if (free[c] !== undefined) put(free[c++], biome === 'sand' ? 'cross' : 'urn', 5);
     if (biome === 'mush') for (let i = 0; i < 3 + (L > 6 ? 2 : 0); i++) if (free[c] !== undefined) { T[free[c]].bounce = true; c++; }
-    if (L >= 4 && rnd() < .55) { const e = rest.filter(i => !T[i].it && !T[i].bounce && reach.get(i) > 5); if (e.length) put(e[rnd() * e.length * .5 | 0], 'chest'); }   // 가끔 상자가 하나 더
+    if (L >= 4 && biome !== 'end' && rnd() < .55) { const e = rest.filter(i => !T[i].it && !T[i].bounce && reach.get(i) > 5); if (e.length) put(e[rnd() * e.length * .5 | 0], 'chest'); }   // 가끔 상자가 하나 더
     const minz = Math.min(...live.map(i => T[i].z));
     return { L, seed, biome, type, T, I, items, start, chest, minz, count: live.length, go, back };
   }
@@ -109,17 +119,22 @@ function path(T, a, b, ok, cost) {          // 가중치 최단 경로(작은 �
 
 /* ---------- 한 판 ---------- */
 export class Run {
-  constructor(seed) { this.seed = seed; this.L = 0; this.bank = 0; this.rel = {}; this.list = []; this.over = false; this.ev = []; this.combo = 0; this.time = 0; this.wasGold = false; this.next(); }
+  constructor(seed, up) {                   // up: 항구에서 키운 단계 { shoes, rope, sail }
+    this.up = Object.assign({ shoes: 0, rope: 0, sail: 0 }, up); this.seed = seed; this.L = this.up.sail; this.bank = 0; this.rel = this.up.rope ? { rope: this.up.rope } : {}; this.list = []; this.over = false; this.ev = []; this.combo = 0; this.time = 0; this.wasGold = false; this.n = 0;
+    for (let i = 0; i < this.up.sail; i++) this.grant(); this.next();                                // 돛으로 건너뛴 섬의 유물은 챙겨 온 걸로 친다
+  }
+  grant() { const pool = RELICS.filter(r => this.has(r.id) < r.max), tot = pool.reduce((a, r) => a + r.w, 0), rnd = rng((this.seed * 31 + this.n++ * 7919 + 101) | 0); let q = rnd() * tot, r = pool[0]; for (const e of pool) { q -= e.w; if (q <= 0) { r = e; break; } } if (r) { this.rel[r.id] = this.has(r.id) + 1; this.list.push(r.id); } return r; }
   has(id) { return this.rel[id] || 0; }
-  get speed() { return K.SPEED * (1 + .09 * this.has('shoes')); }
-  get hop() { return K.HOP + K.HOPUP * this.has('boots'); }
+  get speed() { return K.SPEED * (1 + .09 * this.has('shoes') + K.USP * this.up.shoes); }
+  get hop() { return K.HOP + K.HOPUP * this.has('boots') + K.UHOP * this.up.shoes; }
+  get final() { return this.L === LAST; }
   get delay() { return K.DMIN + (K.D0 - K.DMIN) * Math.exp(-(this.L - 1) / K.DT) + K.DUP * this.has('hat'); }
   get mag() { return this.has('magnet') ? K.PICK + K.MAG * this.has('magnet') : K.PICK; }
   emit(k, o) { this.ev.push(Object.assign({ k }, o)); }
   next(forced) {
     this.L++; let sd = (this.seed * 131 + this.L * 977) | 0; this.isl = makeIsland(this.L, sd, forced); while (this.wasGold && this.isl.biome === 'gold') this.isl = makeIsland(this.L, sd += 101, forced); this.wasGold = this.isl.biome === 'gold'; const s = this.isl.T[this.isl.start], p = this.isl.T.find(t => t.pier && t.r === 2);
     this.p = { x: p.x, z: p.z, y: 0, vx: 0, vz: 0, a: -Math.PI / 2, air: 0, T: 0, h: 0, dead: 0, stun: 0, hops: 0, safe: this.isl.start, inv: 0, boost: 0 };
-    this.loot = 0; this.got = false; this.left = false; this.wave = null; this.st = 'play'; this.t = 0; this.combo = 0; this.comboT = 0; this.total = this.isl.items.filter(i => i.k !== 'chest').length; this.taken = 0;
+    this.loot = 0; this.got = false; this.left = false; this.wave = null; this.st = 'play'; this.t = 0; this.combo = 0; this.comboT = 0; this.total = this.isl.items.filter(i => i.k !== 'chest' && i.k !== 'star').length; this.taken = 0;
   }
   at(x, z) { const a = axial(x, z), i = this.isl.I.get(key(a[0], a[1])); if (i === undefined) return -1; return this.isl.T[i].s < 2 ? i : -1; }
   crack(i, d) { const t = this.isl.T[i]; if (t.pier || t.s) return; t.s = 1; t.t = 0; t.d = d; this.emit('crack', { i }); }
@@ -127,7 +142,7 @@ export class Run {
   step(dt, ix, iz) {                        // ix,iz: 끌고 있는 방향(길이 0~1)
     if (this.st !== 'play') return; const p = this.p, I = this.isl, T = I.T; this.t += dt; this.time += dt; this.comboT -= dt; if (this.comboT <= 0) this.combo = 0; p.inv = Math.max(0, p.inv - dt);
     const m = Math.min(1, Math.hypot(ix, iz)), ice = I.biome === 'ice';
-    if (p.dead) { p.dead += dt; p.vy -= 20 * dt; p.y += p.vy * dt; p.x += p.vx * dt * .5; p.z += p.vz * dt * .5; if (p.dead > .75) { if (this.has('rope')) this.rescue(); else { this.st = 'over'; this.over = true; this.emit('over', {}); } } this.tiles(dt); return; }
+    if (p.dead) { p.dead += dt; p.vy -= 20 * dt; p.y += p.vy * dt; p.x += p.vx * dt * .5; p.z += p.vz * dt * .5; if (p.dead > .75) { if (this.has('rope')) this.rescue(); else { const keep = Math.floor(this.loot * K.KEEP); this.bank += keep; this.st = 'over'; this.over = true; this.emit('over', { keep }); } } this.tiles(dt); return; }
     if (!p.air) {
       const k = Math.min(1, dt * (ice ? K.ICE : K.ACC)), sp = this.speed; p.vx += (ix * sp - p.vx) * k; p.vz += (iz * sp - p.vz) * k; if (m > .15) p.a = Math.atan2(iz, ix);
       const nx = p.x + p.vx * dt, nz = p.z + p.vz * dt, i = this.at(nx, nz);
@@ -172,22 +187,25 @@ export class Run {
       else if (t.s >= 2) o.on = false;
       else if (o.k === 'urn' || o.k === 'cross') { if (d < .62 && p.y < .7) { o.on = false; this.gain(o.v, o.x, o.z, o.k); } }
       else if (o.k === 'chest' && d < .78 && p.y < .8) { o.on = false; this.open(o); }
+      else if (o.k === 'star' && d < .85 && p.y < 1) { o.on = false; this.loot += 60; this.emit('star', { x: o.x, z: o.z, v: 60 }); this.shake(); }
     }
   }
   open(o) {
-    const pool = RELICS.filter(r => this.has(r.id) < r.max), tot = pool.reduce((a, r) => a + r.w, 0), rnd = rng((this.seed * 31 + this.L * 101 + this.list.length * 7) | 0); let q = rnd() * tot, r = pool[0]; for (const e of pool) { q -= e.w; if (q <= 0) { r = e; break; } }
-    if (r) { this.rel[r.id] = this.has(r.id) + 1; this.list.push(r.id); } const v = 10 + this.L * 2; this.loot += v; this.emit('chest', { x: o.x, z: o.z, r, v });
-    if (!this.got) { this.got = true; this.wave = { z: this.isl.minz - 1.2, v: (K.WMAX - (K.WMAX - K.W0) * Math.exp(-(this.L - 1) / K.WT)) * (1 - .2 * this.has('glass')), t: 0 }; }
+    const r = this.grant(), v = 10 + this.L * 2; this.loot += v; this.emit('chest', { x: o.x, z: o.z, r, v }); this.shake();
+  }
+  shake() {                                 // 보물을 집었다 — 먼 쪽부터 무너져 온다
+    if (!this.got) { this.got = true; this.wave = { z: this.isl.minz - 1.2, v: (K.WMAX - (K.WMAX - K.W0) * Math.exp(-(this.L - 1) / K.WT)) * (1 - .2 * this.has('glass')), t: 0, q: 0 }; }
   }
   tiles(dt) {
-    const T = this.isl.T, w = this.wave; if (w) { w.t += dt; if (w.t > .7) w.z += w.v * dt; }
+    const T = this.isl.T, w = this.wave; if (w) { w.t += dt; if (w.t > .7) w.z += w.v * dt; if (this.final && w.t > .7) { w.q += dt * K.QUAKE; while (w.q > 1) { w.q--; const i = (this.t * 7919 + w.q * 104729 + T.length * 31) % T.length | 0; if (T[i].s === 0 && !T[i].pier) this.crack(i, 1); } } }
     for (let i = 0; i < T.length; i++) {
       const t = T[i]; if (t.s === 0) { if (w && w.t > .7 && !t.pier && t.z < w.z + (t.u - .5) * 1.6) this.crack(i, .6); }
       else if (t.s === 1) { t.t += dt; if (t.t >= t.d) { t.s = 2; t.t = 0; t.vy = 0; t.rx = t.rz = 0; this.emit('tile', { i }); const pr = Math.min(.42, Math.max(0, this.L - 5) * K.CHAIN + (this.isl.biome === 'lava' ? .2 : 0)); if (pr) { t.n.forEach((j, n) => { if (j >= 0 && T[j].s === 0 && !T[j].pier && ((t.u * 97 + n * 31.7 + this.L) % 1) < pr) this.crack(j, this.delay * .95); }); } } }
       else if (t.s === 2) { t.t += dt; t.vy -= 15 * dt; t.y += t.vy * dt; t.rx += (t.u - .5) * 2.4 * dt; t.rz += ((t.u * 7 % 1) - .5) * 2.4 * dt; if (t.t > 2.2) t.s = 3; }
     }
   }
-  board() {                                 // 배에 오르면 이 섬에서 챙긴 것이 내 것이 된다
-    const all = this.taken >= this.total && this.got; if (all) this.loot = Math.round(this.loot * 1.5); this.bank += this.loot; this.st = 'board'; this.emit('board', { v: this.loot, all, got: this.got });
+  board() {                                 // 배에 오르면 이 섬에서 챙긴 것이 내 것이 된다. 우주의 끝에서는 별을 들고 와야 떠난다
+    if (this.final && !this.got) { this.left = false; this.emit('nostar', {}); return; }
+    const all = this.taken >= this.total && this.got; if (all) this.loot = Math.round(this.loot * 1.5); this.bank += this.loot; this.st = this.final ? 'clear' : 'board'; this.emit(this.st, { v: this.loot, all, got: this.got });
   }
 }

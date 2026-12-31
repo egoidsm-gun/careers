@@ -1,4 +1,4 @@
-<!-- {"path":"pioneer/","title":"개척선 | 에고이즘","desc":"우주에 뜬 섬에 내려 보물을 찾는 게임. 밟은 땅은 무너집니다. 다 무너지기 전에 배로 돌아오세요.","section":"contents","bodyclass":"sub pioneer","og":"assets/img/pioneer-og2.jpg"} -->
+<!-- {"path":"pioneer/","title":"개척선 | 에고이즘","desc":"우주에 뜬 섬에서 보물을 챙겨 돌아오는 게임. 밟은 땅은 무너집니다. 배를 키워 우주의 끝까지 가 보세요.","section":"contents","bodyclass":"sub pioneer","og":"assets/img/pioneer-og2.jpg"} -->
 <!-- 게임 '개척선'(2026-12-31 사용자 "우주 배경에 섬이 있어서 섬을 탐험하면서 보물을 찾는 게임으로 해줘. 에고이즘 색을 억지로 넣을 필요는 없어") — 규칙 assets/pioneer-core.js · 그림과 조작 assets/pioneer.js. 첫 화면 글자만 편집 모드에서 고칠 수 있다 -->
 <link rel="stylesheet" href="{{root}}assets/pioneer.css?v={{v}}">
 <section class="pg" id="pg" data-st="boot">
@@ -6,9 +6,15 @@
   <div class="pg-intro">
     <p class="eyebrow">THE PIONEER SHIP</p>
     <h1>개척선</h1>
-    <p class="pg-sub">밟은 땅은 무너집니다.<br>보물을 챙겨 배로 돌아오세요.</p>
+    <p class="pg-sub">밟은 땅은 무너집니다.<br>보물을 챙기며 우주의 끝까지 가 보세요.</p>
   </div>
-  <div class="pg-start" data-noedit><button type="button" class="btn pg-go" data-noedit>출항</button></div>
+  <div class="pg-res" aria-live="polite" data-noedit></div>
+  <div class="pg-port" data-noedit>
+    <div class="pg-map" data-noedit><span data-noedit>첫 섬</span><div class="pg-chart" data-noedit></div><span data-noedit>우주의 끝</span></div>
+    <p class="pg-purse" data-noedit><i data-noedit></i><b data-noedit>0</b><span data-noedit>금화로 배를 키우면 더 멀리 가요</span></p>
+    <div class="pg-shop" data-noedit></div>
+    <button type="button" class="btn pg-go" data-noedit>출항</button>
+  </div>
   <div class="pg-hud" data-noedit>
     <p class="pg-no" data-noedit></p>
     <p class="pg-bank" data-noedit><i data-noedit></i><b data-noedit>0</b></p>
@@ -22,13 +28,14 @@
   <p class="pg-tip" data-noedit></p>
   <p class="pg-arrow" aria-hidden="true" data-noedit><svg viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg><span data-noedit>배</span></p>
   <div class="pg-stick" aria-hidden="true" data-noedit><i data-noedit></i></div>
-  <div class="pg-over" data-noedit>
-    <p class="pg-where" data-noedit></p>
-    <p class="pg-score" data-noedit>0</p>
-    <p class="pg-best" data-noedit></p>
-    <div class="pg-got" data-noedit></div>
-    <button type="button" class="btn pg-go" data-noedit>다시 출항</button>
+  <div class="pg-way pg-chart" aria-hidden="true" data-noedit></div>
+  <div class="pg-end" data-noedit>
+    <p class="t" data-noedit>우주의 끝에 닿았어요</p>
+    <p class="a" data-noedit></p>
+    <p class="c" data-noedit></p>
+    <button type="button" class="btn pg-again" data-noedit>처음부터 다시</button>
   </div>
+  <div class="pg-fade" aria-hidden="true" data-noedit></div>
   <p class="pg-fail" data-noedit>이 브라우저에서는 게임을 열 수 없어요. 크롬이나 사파리에서 열어 주세요.</p>
 </section>
 <script type="module" src="{{root}}assets/pioneer.js?v={{v}}"></script>
