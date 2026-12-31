@@ -255,7 +255,6 @@
 
   let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const r = box.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) size(); }, 80); });
   rootEl.addEventListener('touchmove', e => { if (html.classList.contains('dk-on') && !e.target.closest('.ov-b,.rels,.mid')) e.preventDefault(); }, { passive: false });
-  const mt = document.createElement('meta'); mt.name = 'robots'; mt.content = 'noindex'; document.head.append(mt);   // 메뉴에 걸기 전까지 검색에 안 잡히게
   if (DBG) window.__dk = { get R() { return R; }, set R(v) { R = v; }, get B() { return B; }, S, map, fight, reward, over, go, use, endTurn, begin, title, shop, rest, event, chest, evt, act, on, size, get q() { return q; }, get busy() { return busy; }, set fast(v) { FAST = v; }, view, bossRel };
   size(); title();
 })();
