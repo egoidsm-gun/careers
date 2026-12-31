@@ -1,39 +1,41 @@
-<!-- {"path":"pioneer/","title":"개척선 | 에고이즘","desc":"우주에 뜬 섬에서 보물을 챙겨 돌아오는 게임. 밟은 땅은 무너집니다. 배를 키워 우주의 끝까지 가 보세요.","section":"contents","bodyclass":"sub pioneer","og":"assets/img/pioneer-og2.jpg"} -->
-<!-- 게임 '개척선'(2026-12-31 사용자 "우주 배경에 섬이 있어서 섬을 탐험하면서 보물을 찾는 게임으로 해줘. 에고이즘 색을 억지로 넣을 필요는 없어") — 규칙 assets/pioneer-core.js · 그림과 조작 assets/pioneer.js. 첫 화면 글자만 편집 모드에서 고칠 수 있다 -->
+<!-- {"path":"pioneer/","title":"개척선 | 에고이즘","desc":"먼지 괴물이 뒤덮은 행성 열두 개를 되살리는 우주 오픈월드 게임. 맨몸으로 헤엄쳐 시작해 배를 빼앗거나 사고 고칩니다.","section":"contents","bodyclass":"sub pioneer","og":"assets/img/pioneer-og3.jpg"} -->
+<!-- 게임 '개척선'(2026-12-31 사용자 "맨몸으로 시작하는 게 좋을 거 같애. 배는 나중에 탈 것으로 적에게 탈취하거나 상점에서 살 수 있고, 추후에 개조까지 가능한거야") — 전부 assets/pioneer.js. 첫 화면 글자만 편집 모드에서 고칠 수 있다 -->
 <link rel="stylesheet" href="{{root}}assets/pioneer.css?v={{v}}">
 <section class="pg" id="pg" data-st="boot">
   <canvas class="pg-cv" role="img" aria-label="개척선 게임 화면"></canvas>
   <div class="pg-intro">
     <p class="eyebrow">THE PIONEER SHIP</p>
     <h1>개척선</h1>
-    <p class="pg-sub">밟은 땅은 무너집니다.<br>보물을 챙기며 우주의 끝까지 가 보세요.</p>
+    <p class="pg-sub">먼지 괴물이 행성 열두 개를 뒤덮었습니다.<br>맨몸으로 헤엄쳐 가서 되살려 주세요.</p>
   </div>
-  <div class="pg-res" aria-live="polite" data-noedit></div>
-  <div class="pg-port" data-noedit>
-    <div class="pg-map" data-noedit><span data-noedit>첫 섬</span><div class="pg-chart" data-noedit></div><span data-noedit>우주의 끝</span></div>
-    <p class="pg-purse" data-noedit><i data-noedit></i><b data-noedit>0</b><span data-noedit>금화로 배를 키우면 더 멀리 가요</span></p>
-    <div class="pg-shop" data-noedit></div>
-    <button type="button" class="btn pg-go" data-noedit>출항</button>
-  </div>
+  <div class="pg-start" data-noedit><button type="button" class="btn pg-go" data-noedit>시작하기</button></div>
   <div class="pg-hud" data-noedit>
-    <p class="pg-no" data-noedit></p>
-    <p class="pg-bank" data-noedit><i data-noedit></i><b data-noedit>0</b></p>
-    <p class="pg-loot" data-noedit></p>
-    <div class="pg-rels" data-noedit></div>
+    <button type="button" class="pg-mini" aria-label="지도 열기" data-noedit><canvas></canvas></button>
+    <p class="pg-cnt" data-noedit>개척 <b data-noedit>0</b> / 12</p>
+    <p class="pg-coin" data-noedit><i class="s" data-noedit></i><b data-noedit>0</b></p>
   </div>
+  <button type="button" class="pg-mk pg-way" aria-label="목적지로 저절로 가기" data-noedit><i data-noedit></i><b data-noedit></b></button>
+  <button type="button" class="pg-mk pg-ev" aria-label="벌어진 일 쪽으로 가기" data-noedit><i data-noedit></i><b data-noedit></b></button>
   <button type="button" class="pg-snd" aria-label="소리" data-noedit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="m15.5 9.5 5 5M20.5 9.5l-5 5"/></svg></button>
-  <div class="pg-pops" aria-hidden="true" data-noedit></div>
-  <div class="pg-ban" data-noedit></div>
-  <div class="pg-relic" aria-live="polite" data-noedit></div>
+  <div class="pg-name" aria-live="polite" data-noedit></div>
+  <p class="pg-pop" data-noedit></p>
+  <p class="pg-say" data-noedit></p>
   <p class="pg-tip" data-noedit></p>
-  <p class="pg-arrow" aria-hidden="true" data-noedit><svg viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg><span data-noedit>배</span></p>
-  <div class="pg-stick" aria-hidden="true" data-noedit><i data-noedit></i></div>
-  <div class="pg-way pg-chart" aria-hidden="true" data-noedit></div>
+  <div class="pg-joy" aria-hidden="true" data-noedit><i data-noedit></i></div>
+  <p class="pg-grab" data-noedit><i data-noedit></i>톡톡톡 연타하세요!</p>
+  <button type="button" class="pg-act" data-noedit></button>
+  <div class="pg-map" data-noedit>
+    <p class="pg-stat" data-noedit></p>
+    <canvas></canvas>
+    <p class="pg-maptip" data-noedit>누른 곳으로 저절로 가요</p>
+    <button type="button" class="btn pg-close" data-noedit>닫기</button>
+    <button type="button" class="pg-reset" data-noedit>처음부터 다시 하기</button>
+  </div>
+  <div class="pg-shop" data-noedit><div class="in" data-noedit></div></div>
   <div class="pg-end" data-noedit>
-    <p class="t" data-noedit>우주의 끝에 닿았어요</p>
-    <p class="a" data-noedit></p>
-    <p class="c" data-noedit></p>
-    <button type="button" class="btn pg-again" data-noedit>처음부터 다시</button>
+    <p class="t" data-noedit>열두 행성이 전부 살아났어요</p>
+    <p class="s" data-noedit></p>
+    <button type="button" class="btn pg-again" data-noedit>계속 돌아다니기</button>
   </div>
   <div class="pg-fade" aria-hidden="true" data-noedit></div>
   <p class="pg-fail" data-noedit>이 브라우저에서는 게임을 열 수 없어요. 크롬이나 사파리에서 열어 주세요.</p>
