@@ -602,7 +602,7 @@
     root.classList.toggle('has-log', save.n > 0);
   }
   function choose(i) {
-    if (S.st !== 'port' || launching) return;
+    if (S.st !== 'port' || launching || sel.length >= slots(litN())) return;   // 다 고른 뒤 출항까지의 짧은 틈에 더 눌러도 무시
     var p = sel.indexOf(i); if (p > -1) sel.splice(p, 1); else sel.push(i);
     dock(); if (sel.length >= slots(litN())) setTimeout(depart, CALM ? 0 : 170);
   }
