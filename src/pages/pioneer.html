@@ -1,33 +1,34 @@
-<!-- {"path":"pioneer/","title":"개척선 | 에고이즘","desc":"미지의 영역을 항해하는 개척선. 불빛이 꺼지기 전에 손님을 찾아, 아무도 안 가 본 곳까지 가 보세요.","section":"contents","bodyclass":"sub pioneer","og":"assets/img/pioneer-og.jpg"} -->
-<!-- 게임 '개척선'(2026-12-31 사용자 "미지의 영역을 항해하는 개척선이라는 주제로 게임 하나") — 규칙·그림은 assets/pioneer.js. 첫 화면 글자 셋만 편집 모드에서 고칠 수 있고, 나머지는 스크립트가 쓴다 -->
+<!-- {"path":"pioneer/","title":"개척선 | 에고이즘","desc":"우주에 뜬 섬에 내려 보물을 찾는 게임. 밟은 땅은 무너집니다. 다 무너지기 전에 배로 돌아오세요.","section":"contents","bodyclass":"sub pioneer","og":"assets/img/pioneer-og2.jpg"} -->
+<!-- 게임 '개척선'(2026-12-31 사용자 "우주 배경에 섬이 있어서 섬을 탐험하면서 보물을 찾는 게임으로 해줘. 에고이즘 색을 억지로 넣을 필요는 없어") — 규칙 assets/pioneer-core.js · 그림과 조작 assets/pioneer.js. 첫 화면 글자만 편집 모드에서 고칠 수 있다 -->
 <link rel="stylesheet" href="{{root}}assets/pioneer.css?v={{v}}">
 <section class="pg" id="pg" data-st="boot">
-  <canvas class="pg-cv" aria-label="개척선 게임 화면" role="img"></canvas>
+  <canvas class="pg-cv" role="img" aria-label="개척선 게임 화면"></canvas>
   <div class="pg-intro">
     <p class="eyebrow">THE PIONEER SHIP</p>
     <h1>개척선</h1>
-    <p class="pg-sub">불빛이 꺼지기 전에 손님을 찾으세요.<br>찾던 물건을 건네면 다시 환해집니다.</p>
+    <p class="pg-sub">밟은 땅은 무너집니다.<br>보물을 챙겨 배로 돌아오세요.</p>
   </div>
-  <div class="pg-hud" aria-hidden="true" data-noedit><p data-noedit><b data-noedit>0</b>해리</p><div class="pg-load" data-noedit></div></div>
-  <div class="pg-log" aria-live="polite" data-noedit>
-    <p class="pg-n" data-noedit></p>
-    <p class="pg-big" data-noedit><b data-noedit>0</b>해리</p>
-    <p class="pg-msg" data-noedit></p>
+  <div class="pg-start" data-noedit><button type="button" class="btn pg-go" data-noedit>출항</button></div>
+  <div class="pg-hud" data-noedit>
+    <p class="pg-no" data-noedit></p>
+    <p class="pg-bank" data-noedit><i data-noedit></i><b data-noedit>0</b></p>
+    <p class="pg-loot" data-noedit></p>
+    <div class="pg-rels" data-noedit></div>
   </div>
+  <button type="button" class="pg-snd" aria-label="소리" data-noedit><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="m15.5 9.5 5 5M20.5 9.5l-5 5"/></svg></button>
+  <div class="pg-pops" aria-hidden="true" data-noedit></div>
+  <div class="pg-ban" data-noedit></div>
+  <div class="pg-relic" aria-live="polite" data-noedit></div>
   <p class="pg-tip" data-noedit></p>
-  <div class="pg-dock" data-noedit>
-    <p class="pg-q" data-noedit>뭘 싣고 갈까요?</p>
-    <div class="pg-goods" data-noedit></div>
+  <p class="pg-arrow" aria-hidden="true" data-noedit><svg viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg><span data-noedit>배</span></p>
+  <div class="pg-stick" aria-hidden="true" data-noedit><i data-noedit></i></div>
+  <div class="pg-over" data-noedit>
+    <p class="pg-where" data-noedit></p>
+    <p class="pg-score" data-noedit>0</p>
+    <p class="pg-best" data-noedit></p>
+    <div class="pg-got" data-noedit></div>
+    <button type="button" class="btn pg-go" data-noedit>다시 출항</button>
   </div>
-  <p class="pg-land" aria-hidden="true" data-noedit></p>
-  <form class="pg-name" data-noedit autocomplete="off">
-    <h2 data-noedit>새 땅을 찾았어요</h2>
-    <p data-noedit>처음 온 사람이 이름을 붙입니다.</p>
-    <div data-noedit><input type="text" maxlength="12" enterkeyhint="done" aria-label="새 땅의 이름" placeholder="이름"><button type="submit" class="btn" data-noedit>붙이기</button></div>
-  </form>
-  <div class="pg-end" data-noedit>
-    <p data-noedit></p>
-    <div class="pg-btns" data-noedit><a class="btn" href="{{ats}}" target="_blank" rel="noopener" data-noedit>탑승 포지션 보기</a><button type="button" class="btn ghost pg-again" data-noedit>새 바다로</button></div>
-  </div>
+  <p class="pg-fail" data-noedit>이 브라우저에서는 게임을 열 수 없어요. 크롬이나 사파리에서 열어 주세요.</p>
 </section>
-<script src="{{root}}assets/pioneer.js?v={{v}}" defer></script>
+<script type="module" src="{{root}}assets/pioneer.js?v={{v}}"></script>
