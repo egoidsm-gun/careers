@@ -1,16 +1,16 @@
 /* 컬처핏 테스트(fit.html + fit.js) — 글자 크기·여백은 site.css의 body.ed 변수를 그대로 쓴다. 폰이 기준.
-   #ft[data-st] = in(시작) · q(장면) · res(결과). html.ft-on이 없으면(편집 모드·JS 없음) 전부 펼친 목록으로 보인다 */
+   #ft[data-st] = in(시작) · q(질문) · res(결과). html.ft-on이 없으면(편집 모드·JS 없음) 전부 펼친 목록으로 보인다 */
 .ft p,.ft h1,.ft h2,.ft h3{margin:0}
 .ft .eyebrow{margin-bottom:var(--ebgap)}
 .ft-qs{list-style:none;margin:0;padding:0;counter-reset:m}
-.ft h1,.ft-v{font-weight:800;letter-spacing:-.05em;line-height:1.08;outline:0}
-.ft .lead{font-size:var(--t-lead);line-height:1.68;max-width:32em}
+.ft h1{font-weight:800;letter-spacing:-.05em;line-height:1.08;outline:0}
+.ft .lead{font-size:var(--t-lead);line-height:1.68;max-width:32em;text-wrap:pretty}
 body.fit .foot{margin-top:0}
 
 /* ---------- 틀: 한 화면 ---------- */
 html.ft-on .ft{min-height:calc(100svh - var(--nav));display:flex}
 html.ft-on .ft > .wrap{width:100%;display:flex;flex-direction:column}
-html.ft-on .ft-in,html.ft-on .ft-qs,html.ft-on .ft-q,html.ft-on .ft-res,html.ft-on .ft-t,html.ft-on .ft-top,html.ft-on .ft-q .ft-k,html.ft-on .ft-q .ft-line{display:none}
+html.ft-on .ft-in,html.ft-on .ft-qs,html.ft-on .ft-q,html.ft-on .ft-res,html.ft-on .ft-t,html.ft-on .ft-top,html.ft-on .ft-q .ft-k,html.ft-on .ft-q .ft-line,html.ft-on .ft-q .ft-why,html.ft-on .ft-side .ft-cap{display:none}
 html.ft-on .ft:not([data-st]) .ft-in,html.ft-on .ft[data-st=in] .ft-in{display:flex}
 html.ft-on .ft[data-st=q] .ft-top,html.ft-on .ft[data-st=res] .ft-top{display:grid}
 html.ft-on .ft[data-st=q] .ft-qs,html.ft-on .ft[data-st=q] .ft-q.on{display:flex}
@@ -32,21 +32,24 @@ html.ft-on .ft-t.on{display:block}
 }
 .ft-note{color:var(--mute);font-size:var(--t-body)}
 
-/* ---------- 맨 윗줄: 몇 개월 차 · 이전 · 열두 칸 ---------- */
-.ft-top{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;row-gap:clamp(8px,.9vw,18px);padding-top:clamp(18px,3.6svh,44px)}   /* 위 여백 = 달 숫자가 상단 바 그림자(바 높이의 1.55배) 밑으로 안 들어가게 */
-.ft-mon{font-weight:800;letter-spacing:-.02em;color:var(--fg);font-size:clamp(17px,1.5vw,30px);line-height:1.3}
-.ft-mon b{font-family:var(--disp);font-weight:600;font-size:clamp(76px,min(7.4vw,14svh),148px);line-height:1;letter-spacing:-.01em;color:var(--acc);font-variant-numeric:tabular-nums;margin-right:.07em;display:inline-block}
-html.ft-on .ft-mon b{animation:ftin .34s cubic-bezier(.2,.7,.1,1) both}
+/* ---------- 맨 윗줄: 몇 번째 질문 · 이전 · 열두 칸(결과에서는 맞은 개수 · 다시 하기 · 맞은 칸) ---------- */
+.ft-top{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;row-gap:clamp(10px,.9vw,18px);padding-top:clamp(18px,3.6svh,44px)}   /* 위 여백 = 글자가 상단 바 그림자(바 높이의 1.55배) 밑으로 안 들어가게 */
+.ft-no{font-weight:700;letter-spacing:-.025em;color:var(--fg);font-size:var(--t-lead);line-height:1.3}
+.ft-no b,.ft-no span{font-family:var(--disp);font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}
+.ft-no b{color:var(--acc);font-size:1.2em}
+.ft-no span{color:var(--mute);font-weight:500;margin-left:.28em}
+.ft[data-st=q] .ft-no{font-size:clamp(24px,1.9vw,38px)}
+.ft[data-st=q] .ft-no b{font-size:1em}
 .ft-back{padding:14px 0 14px 24px;margin:-14px 0;line-height:1.3;color:var(--mute);font-size:var(--t-body);font-weight:600;transition:color .15s;-webkit-tap-highlight-color:transparent}
 .ft-back[hidden]{display:block;visibility:hidden}
 .ft-bar{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(4px,.4vw,8px)}
-.ft-bar i{height:4px;border-radius:2px;background:rgba(255,255,255,.16);transition:background-color .25s}
-.ft-bar i.on{background:var(--acc)}
+.ft-bar i{height:4px;border-radius:2px;background:rgba(255,255,255,.16)}
+.ft-bar i.on{background:var(--acc);transition:background-color .25s}   /* 켜질 때만 번진다 — 꺼질 때도 번지면 결과로 넘어가는 순간 열두 칸이 다 맞은 것처럼 보인다 */
 
-/* ---------- 장면 하나 ---------- */
+/* ---------- 질문 하나 ---------- */
 .ft-qs{flex:1}
 .ft-q{flex:1;flex-direction:column;min-width:0}
-.ft-q h2{font-size:clamp(28px,3.5vw,70px);font-weight:800;letter-spacing:-.04em;line-height:1.32;max-width:19em;outline:0;text-wrap:pretty}
+.ft-q h2{font-size:clamp(30px,4vw,80px);font-weight:800;letter-spacing:-.04em;line-height:1.32;max-width:19em;outline:0;text-wrap:pretty}
 html.ft-on .ft-q h2{padding:clamp(28px,6svh,88px) 0 clamp(28px,4svh,56px)}
 .ft-os{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cg)}
 html.ft-on .ft-os{margin-top:auto;padding-bottom:clamp(28px,5svh,64px);min-height:clamp(180px,34svh,400px)}
@@ -65,15 +68,19 @@ html.ft-on .ft-q.out{animation:ftout .16s ease-in both}
 @keyframes ftin{from{opacity:0;transform:translateY(14px)}}
 @keyframes ftout{to{opacity:0;transform:translateY(-10px)}}
 
-/* ---------- 결과: 왼쪽 판정(붙어 있다) · 오른쪽 장면들 ---------- */
+/* ---------- 결과: 왼쪽 등급(붙어 있다) · 오른쪽 안 맞는 점·잘 맞는 점 ---------- */
 .ft[data-st=res] .ft-bar i{height:clamp(8px,.7vw,14px)}
 .ft-res{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:calc(var(--cg) * 3);padding:clamp(24px,min(3.4vw,4.6svh),68px) 0 var(--sp);align-items:start}
 .ft-side{position:sticky;top:calc(var(--nav) + 32px)}
-.ft-cap{color:var(--fg2);font-size:var(--t-body);font-weight:600}
-.ft-n{font-family:var(--disp);font-weight:600;font-size:clamp(116px,min(13vw,20svh),260px);line-height:1;letter-spacing:-.02em;color:var(--acc);font-variant-numeric:tabular-nums;margin:.02em 0 .1em -.03em!important}
-.ft-n span{font-size:.3em;color:var(--mute);letter-spacing:0;margin-left:.18em}
-.ft-v{font-size:clamp(36px,min(4.2vw,7.4svh),84px);line-height:1.12}
-.ft-side .lead{margin-top:clamp(18px,1.6vw,30px)}
+/* 등급 사다리: 여섯 줄 중 내 등급만 크다. 작은 줄 다섯 + 큰 줄 하나라 등급이 올라가는 동안에도 전체 높이는 그대로 */
+.ft-lad{--w:calc((min(100vw,2000px) - var(--gut) * 2 - var(--cg) * 3) * 5 / 12);--g:min(clamp(84px,min(8.4vw,17svh),176px),var(--w) / var(--em,3.46));--gh:clamp(30px,min(2.3vw,4.6svh),48px);list-style:none;margin:0;padding:0;font-weight:800}
+.ft-lad li{position:relative;display:flex;align-items:center;height:var(--gh);font-size:clamp(18px,1.4vw,28px);letter-spacing:-.03em;line-height:1;color:var(--mute);white-space:nowrap;transition:height .24s cubic-bezier(.2,.7,.1,1),font-size .24s cubic-bezier(.2,.7,.1,1),color .2s}
+.ft-lad li.on{height:calc(var(--g) * 1.22);font-size:var(--g);letter-spacing:-.05em;color:var(--acc)}
+.ft-lad li.on span{margin-left:-.035em}
+.ft-lad i{position:absolute;right:0;font-style:normal;font-weight:500;font-size:var(--t-body);letter-spacing:-.01em}
+.ft-lad li.on i{opacity:0}
+html.ft-on .ft-v{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 눈에는 사다리가, 읽어 주는 기계에는 이 제목이 */
+.ft-side .lead{margin-top:clamp(16px,min(1.5vw,2.8svh),30px)}
 .ft-side .btns{margin-top:clamp(24px,min(2.4vw,4svh),44px)}
 html.ft-on .ft-t{transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.1,1)}
 html.ft-on .ft.count .ft-t,html.ft-on .ft.count .ft-list{opacity:0;transform:translateY(12px)}
@@ -83,19 +90,18 @@ html.ft-on .ft-list{transition:opacity .5s .12s,transform .5s cubic-bezier(.2,.7
 .ft-rows{margin:clamp(14px,1.2vw,24px) 0 clamp(52px,5vw,100px)}
 .ft-r{border-top:1px solid var(--rule);padding:clamp(22px,2vw,40px) 0}
 .ft-r .ft-rk{font-size:var(--t-body);font-weight:700;color:var(--acc);line-height:1.4}
-.ft-r .ft-rk span{color:var(--mute);font-weight:600;margin-left:.7em}
 .ft-r h3{font-size:clamp(18px,1.45vw,29px);font-weight:700;letter-spacing:-.025em;line-height:1.48;margin:.45em 0 .9em;text-wrap:pretty}
 .ft-r dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5em 1.1em;font-size:var(--t-body);line-height:1.6;color:var(--fg2)}
 .ft-r dt{color:var(--mute);font-weight:600}
 .ft-r dt.e{color:var(--acc)}
 .ft-r dd{margin:0}
 .ft-r dd b{color:var(--fg);font-weight:800}
-.ft-r.same{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:var(--cg);align-items:baseline;padding:clamp(15px,1.2vw,24px) 0}
-.ft-r.same .ft-line{font-size:var(--t-body);line-height:1.6;color:var(--fg2)}
+.ft-r .ft-why{font-size:var(--t-body);line-height:1.7;color:var(--fg2);max-width:42em;text-wrap:pretty}
 .ft-end .btns{margin-top:0}
 @media (max-width:1023px){
   .ft-res{grid-template-columns:minmax(0,1fr);row-gap:clamp(56px,9vw,84px)}
   .ft-side{position:static}
+  .ft-lad{--w:calc(100vw - var(--gut) * 2);--g:min(clamp(84px,min(17vw,17svh),176px),var(--w) / var(--em,3.46));--gh:clamp(32px,4.6svh,44px)}
 }
 
 /* ---------- 폰 ---------- */
@@ -105,18 +111,17 @@ html.ft-on .ft-list{transition:opacity .5s .12s,transform .5s cubic-bezier(.2,.7
   .ft-go{width:100%;flex-direction:column;align-items:stretch;padding-top:32px}
   .ft-note{text-align:center;font-size:clamp(13.5px,3.6vw,15px)}
   .ft-top{padding-top:clamp(16px,3.4svh,30px)}
-  .ft-mon b{font-size:clamp(56px,min(21vw,11svh),96px)}
-  .ft-q h2{font-size:clamp(23px,7.2vw,32px);letter-spacing:-.045em;line-height:1.36}
+  .ft-q h2{font-size:clamp(25px,8.2vw,38px);letter-spacing:-.045em;line-height:1.34}
   html.ft-on .ft-q h2{padding:clamp(22px,4.4svh,44px) 0 24px}
   .ft-os{grid-template-columns:minmax(0,1fr);gap:10px}
   html.ft-on .ft-os{min-height:0;padding-bottom:22px}
   button.ft-o{min-height:clamp(112px,16.5svh,150px);padding:16px 20px}
   .ft-o{font-size:clamp(15px,4vw,17px);line-height:1.5}
   .ft-o b{font-size:clamp(19px,5.5vw,24px)}
-  .ft-n{font-size:clamp(120px,38vw,168px)}
-  .ft-v{font-size:clamp(35px,11.2vw,50px)}
+  .ft-lad{--g:min(24vw,20svh,var(--w) / var(--em,3.46));--gh:clamp(29px,min(8.8vw,5svh),40px)}
+  .ft-lad li{font-size:clamp(17px,4.9vw,22px)}
+  .ft-lad li.on{font-size:var(--g)}
   .ft-side .lead{margin-top:16px}
-  .ft-r.same{grid-template-columns:minmax(0,1fr);row-gap:.1em}
 }
 @media (max-width:639px) and (max-height:700px){
   html.ft-on .ft-q h2{padding:16px 0 18px}
@@ -129,14 +134,18 @@ html.ft-on .ft-list{transition:opacity .5s .12s,transform .5s cubic-bezier(.2,.7
 
 /* ---------- 펼친 목록(편집 모드·JS 없음): 고칠 글자가 다 보인다. 에고이즘 쪽 답에 표시 ---------- */
 html:not(.ft-on) .ft-q{border-top:1px solid var(--rule);padding:32px 0}
-html:not(.ft-on) .ft-q::before{counter-increment:m;content:counter(m) "개월 차";color:var(--mute);font-size:14px}
+html:not(.ft-on) .ft-q::before{counter-increment:m;content:counter(m) "번";color:var(--mute);font-size:14px}
 html:not(.ft-on) .ft-q h2{font-size:24px;margin:8px 0 18px}
 html:not(.ft-on) .ft-k{color:var(--acc);font-weight:700}
-html:not(.ft-on) .ft-line{color:var(--mute);margin-top:14px}
+html:not(.ft-on) .ft-line,html:not(.ft-on) .ft-why{color:var(--fg2);margin-top:14px}
+html:not(.ft-on) .ft-line::before,html:not(.ft-on) .ft-why::before{display:block;color:var(--mute);font-size:13px;font-weight:700}
+html:not(.ft-on) .ft-line::before{content:"컬처덱"}
+html:not(.ft-on) .ft-why::before{content:"잘 맞는 이유(에고이즘 쪽 답을 골랐을 때)"}
 html:not(.ft-on) .ft-q[data-is="1"] .ft-o:first-child::before,html:not(.ft-on) .ft-q[data-is="2"] .ft-o:last-child::before{content:"에고이즘 쪽 답";display:block;color:var(--acc);font-size:13px;font-weight:700}
 html:not(.ft-on) .ft-res{display:block}
 html:not(.ft-on) .ft-side{position:static}
 html:not(.ft-on) .ft-t{border-top:1px solid var(--rule);padding:32px 0}
+html:not(.ft-on) .ft-v{font-size:40px;font-weight:800;color:var(--acc)}
 html:not(.ft-on) .ft-t::before{content:attr(data-min) "개 이상 같을 때";color:var(--mute);font-size:14px}
 html:not(.ft-on) .ft-h{padding:20px 0}
 html:not(.ft-on) .ft-end{padding-bottom:96px}
