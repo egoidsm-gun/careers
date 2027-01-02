@@ -75,3 +75,17 @@ body.editing .pk-t *{pointer-events:auto}
 @container (max-aspect-ratio:1/1){.pk-fit .pk-art{--wy:calc(52cqh - var(--rh) * .1)}}
 @container (min-aspect-ratio:19/10){.pk-fit ol{left:auto;right:calc(var(--pad) * .9);text-align:right}.pk-fit .reel::after{display:none}}
 @container (min-aspect-ratio:19/10) and (max-height:300px){.pk-fit .pk-art{--fs:38cqh}}   /* 눕힌 폰 — 글자가 설명에 안 붙게 */
+
+/* ---------- 적성: 좋아하는 일·잘하는 일·성과 나는 일이 떨어져 있다가 겹치면 가운데가 켜진다. 그림은 src/svg/hedgehog.svg(테스트 결과의 그림과 같은 자리) ---------- */
+.pk-hedgehog{--bgc:#21120a}
+.pk-hedgehog .ven{width:calc(var(--u) * 94);right:calc(var(--u) * -3);bottom:calc(var(--u) * -3);overflow:visible}
+@container (max-aspect-ratio:5/4){.pk-hedgehog .ven{width:calc(var(--u) * 114)}}   /* 세로로 여유 있는 칸 — 글 밑까지 크게 */
+.pk-hedgehog circle{fill:rgba(237,109,32,.28);stroke:rgba(237,109,32,.9);stroke-width:1.3;transform-box:fill-box;transform-origin:center;animation:pkven 9s cubic-bezier(.5,0,.2,1) infinite}
+.pk-hedgehog .l{--mx:-30px;--my:-18px}.pk-hedgehog .g{--mx:30px;--my:-18px}.pk-hedgehog .r{--mx:0px;--my:34px}
+.pk-hedgehog .mid{animation:pkmid 9s linear infinite}
+.pk-hedgehog path{fill:var(--acc)}
+.pk-hedgehog text{font-weight:800;font-size:17px;letter-spacing:-.05em;text-anchor:middle;fill:var(--fg)}
+.pk-hedgehog .q{font-size:62px;fill:#0b0b0c}
+@container (max-width:520px){.pk-hedgehog text:not(.q){display:none}}   /* 폰에선 글씨가 11px도 안 돼서 뺀다 */
+@keyframes pkven{0%,6%,100%{transform:translate(var(--mx),var(--my)) scale(.62)}20%,86%{transform:none}}
+@keyframes pkmid{0%,19%{opacity:0}24%,84%{opacity:1}89%,100%{opacity:0}}

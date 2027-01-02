@@ -1,0 +1,111 @@
+/* 적성 테스트(hedgehog.html + hedgehog.js) — 틀·시작·질문은 컬처핏 테스트(fit.css)를 그대로 쓰고, 여기엔 다른 것만. 폰이 기준 */
+html.ft-on .hg-cns,html.ft-on .hg-src,html.ft-on .hg .hg-c{display:none}
+.hg .ft-in h1{font-size:clamp(72px,min(9.2vw,26svh),190px)}
+
+/* ---------- 맨 윗줄: 동그라미 셋이 답한 만큼 차오른다 ---------- */
+.hg .hg-top{align-items:center}
+.hg-now{display:flex;align-items:center;gap:clamp(10px,.8vw,16px);font-weight:700;letter-spacing:-.025em;font-size:clamp(17px,1.35vw,27px);line-height:1.3;color:var(--fg)}
+.hg-now b{font-weight:800;white-space:nowrap}
+.hg-cs{display:flex;gap:5px}
+.hg-cs i{--p:0;position:relative;width:clamp(20px,1.5vw,30px);height:clamp(20px,1.5vw,30px);border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);transition:box-shadow .2s}
+.hg-cs i::before{content:"";position:absolute;inset:4px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p) * 1turn),transparent 0)}
+.hg-cs i.now{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.hg[data-st=res] .hg-cs{display:none}   /* 결과에선 아래 큰 그림이 그 자리를 대신한다 */
+
+/* ---------- 질문: 답 여섯 개 중 가까운 순서로 둘 ---------- */
+html.ft-on .hg .ft-q h2{padding-bottom:0}
+.hg-h2{color:var(--mute);font-size:var(--t-body);font-weight:600;line-height:1.4;padding:clamp(10px,1vw,20px) 0 clamp(20px,3svh,44px)}
+.hg .ft-os{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,.9vw,18px)}
+.hg button.ft-o{position:relative;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:clamp(84px,15svh,170px);padding:0 clamp(18px,1.7vw,34px);font-size:clamp(17px,1.35vw,27px);font-weight:600;letter-spacing:-.025em;line-height:1.35;color:var(--fg)}
+.hg button.ft-o::after{content:"";flex:none;width:1.55em;height:1.55em;border-radius:50%;display:grid;place-items:center;font:600 .95em/1 var(--disp);letter-spacing:0;opacity:0}
+.hg button.ft-o[data-r]::after{content:attr(data-r);opacity:1}
+.hg button.ft-o[data-r="1"]{background:var(--acc);border-color:var(--acc);color:#0b0b0c}
+.hg button.ft-o[data-r="1"]::after{background:#0b0b0c;color:var(--acc)}
+.hg button.ft-o[data-r="2"]{background:rgba(237,109,32,.2);border-color:var(--acc)}
+.hg button.ft-o[data-r="2"]::after{background:var(--acc);color:#0b0b0c}
+.hg button.ft-o.was{background:rgba(255,255,255,.08);border-color:var(--line2);color:var(--fg)}   /* '이전'으로 돌아왔을 때 아까 고른 답 */
+.hg button.ft-o.was::after{background:rgba(255,255,255,.2);color:var(--fg)}
+.hg .ft-os.done button.ft-o:not([data-r]){opacity:.3}
+
+/* ---------- 결과 ---------- */
+.hg .ft-res{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h v" "d v" "s v" "b b" "e e";grid-template-rows:auto auto 1fr auto auto;column-gap:calc(var(--cg) * 3);padding-top:clamp(24px,min(3.4vw,5svh),68px)}
+.hg-h{grid-area:h;font-size:clamp(44px,min(5.3vw,11svh),106px);font-weight:800;letter-spacing:-.05em;line-height:1.16;color:var(--fg);outline:0}
+.hg-dd{grid-area:d;padding-top:clamp(18px,1.9vw,36px)}
+.hg-v{grid-area:v;width:min(100%,calc((100svh - var(--nav) - 130px) * 1.1));justify-self:end}
+.hg-v svg{display:block;width:100%;overflow:visible}
+.hg-v .cir{fill:rgba(237,109,32,.26);stroke:rgba(237,109,32,.85);stroke-width:1.2}
+.hg-v .hot{fill:var(--acc)}
+.hg-v text{font-family:inherit;font-weight:700;font-size:15px;letter-spacing:-.03em;fill:var(--fg)}
+.hg-v .nm{fill:var(--acc);font-weight:800;font-size:16px}
+.hg-v .me{font-weight:800;font-size:16.5px}
+.hg-v .big{font-weight:800;font-size:19px}
+.hg-v .big.me{font-size:26px;letter-spacing:-.05em}
+.hg-v .in{fill:#0b0b0c}
+.hg-v .off{fill:var(--mute);font-weight:600;font-size:14px}
+.hg-st{grid-area:s;padding-top:clamp(20px,1.9vw,36px)}
+.hg-st:empty{display:none}
+.hg-st p{font-size:var(--t-lead);font-weight:700;letter-spacing:-.02em;line-height:1.6;max-width:28em;text-wrap:pretty}
+.hg-st .hg-o2{font-size:var(--t-body);font-weight:400;letter-spacing:0;color:var(--mute);line-height:1.65;padding-top:.5em;max-width:36em}
+.hg-bl{grid-area:b;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:calc(var(--cg) * 1.6);margin-top:clamp(48px,4.4vw,88px)}
+.hg-b{border-top:1px solid var(--rule);padding:clamp(20px,1.8vw,36px) 0}
+.hg-b h3{display:flex;align-items:center;gap:.5em;font-size:var(--t-h3);font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.hg-b h3 i{width:.62em;height:.62em;border-radius:50%;border:2px solid var(--acc)}
+.hg-b.on h3 i{background:var(--acc)}
+.hg-b p,.hg-b li{font-size:var(--t-body);line-height:1.65;color:var(--fg2);text-wrap:pretty}
+.hg-b p{padding-top:clamp(12px,1vw,20px)}
+.hg-b ul{list-style:none;margin:0;padding:clamp(12px,1vw,20px) 0 0}
+.hg-b li{color:var(--fg);padding:.22em 0}
+.hg-b li span{color:var(--mute);margin-right:.2em}
+.hg-b p b{color:var(--fg);font-weight:800}
+.hg-end{grid-area:e;border-top:1px solid var(--rule);padding-top:clamp(22px,2vw,40px)}
+.hg-rl{color:var(--mute);font-size:var(--t-body);line-height:1.6}
+.hg-rl b{display:block;color:var(--fg);font-size:var(--t-h3);font-weight:800;letter-spacing:-.035em;line-height:1.35}
+.hg-end .btns{margin-top:clamp(22px,2vw,40px)}
+
+/* 세 동그라미가 떨어져 있다가 모이고(pre → go), 모인 다음에 글자가 뜬다 */
+.hg-v .cir{transform-box:fill-box;transform-origin:center}
+.hg.go .cir{transition:transform .85s cubic-bezier(.3,.9,.2,1)}
+.hg.pre .cir[data-c=l]{transform:translate(-30px,-18px) scale(.62)}
+.hg.pre .cir[data-c=g]{transform:translate(30px,-18px) scale(.62)}
+.hg.pre .cir[data-c=r]{transform:translate(0,34px) scale(.62)}
+.hg.pre .tx,.hg.pre .hg-h,.hg.pre .hg-dd,.hg.pre .hg-st,.hg.pre .hg-bl,.hg.pre .hg-end{opacity:0}
+.hg.go .tx,.hg.go .hg-h,.hg.go .hg-dd,.hg.go .hg-st,.hg.go .hg-bl,.hg.go .hg-end{transition:opacity .45s .7s}
+
+@media (max-width:1279px){.hg .ft-os{grid-template-columns:repeat(2,minmax(0,1fr))}.hg button.ft-o{min-height:clamp(60px,10svh,110px)}}
+@media (max-width:1023px){
+  .hg .ft-res{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "d" "v" "s" "b" "e";grid-template-rows:none;row-gap:0}
+  .hg-h{font-size:clamp(44px,9.6vw,92px)}
+  .hg-v{justify-self:center;width:min(100%,600px);margin-top:clamp(26px,4vw,44px)}
+  .hg-bl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:639px){
+  .hg .ft-in h1{font-size:clamp(44px,17.2vw,84px)}
+  .hg-now{font-size:clamp(16px,4.5vw,19px)}
+  html.ft-on .hg .ft-q h2{font-size:clamp(23px,7.3vw,34px);line-height:1.32;padding-top:clamp(14px,3.4svh,34px)}
+  .hg-h2{font-size:clamp(14px,3.8vw,16px);padding:clamp(5px,1svh,10px) 0 clamp(12px,2svh,20px)}
+  .hg .ft-os{grid-template-columns:minmax(0,1fr);gap:clamp(6px,1.05svh,10px)}
+  html.ft-on .hg .ft-os{padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+  .hg button.ft-o{min-height:clamp(44px,7.5svh,66px);padding:0 14px 0 18px;font-size:clamp(15px,4.35vw,19px)}
+  .hg-h{font-size:clamp(36px,11.9vw,64px)}
+  .hg-dd{padding-top:14px}
+  .hg-v{width:auto;justify-self:stretch;margin-left:-6px;margin-right:-6px}
+  .hg-st{padding-top:22px}
+  .hg-bl{margin-top:44px}
+}
+
+/* ---------- 펼친 목록(편집 모드·JS 없음): 고칠 글자가 다 보이고, 어디에 쓰이는 글자인지 이름표가 붙는다 ---------- */
+html:not(.ft-on) .hg .ft-os{grid-template-columns:minmax(0,1fr);gap:10px}
+html:not(.ft-on) .hg .ft-o::before,html:not(.ft-on) .hg-c::before,html:not(.ft-on) .hg-src > p::before,html:not(.ft-on) .hg-t p::before{display:block;color:var(--mute);font-size:13px;font-weight:700;letter-spacing:0}
+html:not(.ft-on) .hg-cns,html:not(.ft-on) .hg-src{padding:24px 0;display:grid;gap:14px}
+html:not(.ft-on) .hg-t{border-top:1px solid var(--rule);padding:18px 0;display:grid;gap:10px}
+html:not(.ft-on) .hg-c{margin-top:14px}
+html:not(.ft-on) .hg-c::before{content:"결과에서 답 앞에 붙는 말"}
+html:not(.ft-on) .ft-o[data-t=m]::before{content:"만들기"}html:not(.ft-on) .ft-o[data-t=k]::before{content:"파헤치기"}html:not(.ft-on) .ft-o[data-t=a]::before{content:"표현하기"}
+html:not(.ft-on) .ft-o[data-t=s]::before{content:"챙기기"}html:not(.ft-on) .ft-o[data-t=e]::before{content:"설득하기"}html:not(.ft-on) .ft-o[data-t=c]::before{content:"정리하기"}
+html:not(.ft-on) .hg-p::before{content:attr(data-l)}
+html:not(.ft-on) .hg-p{font-size:24px;font-weight:800}
+html:not(.ft-on) .hg-lb::before{content:"결과 윗줄"}html:not(.ft-on) .hg-fd::before{content:"하나로 안 모일 때 설명"}
+html:not(.ft-on) .hg-s[data-s="3"]::before{content:"셋이 다 겹칠 때"}html:not(.ft-on) .hg-s[data-s=r]::before{content:"성과만 빠졌을 때"}html:not(.ft-on) .hg-s[data-s=g]::before{content:"잘하는 것만 빠졌을 때"}
+html:not(.ft-on) .hg-s[data-s=l]::before{content:"좋아하는 것만 빠졌을 때"}
+html:not(.ft-on) .hg-n::before{content:"일의 이름"}html:not(.ft-on) .hg-d::before{content:"어떤 사람인지"}html:not(.ft-on) .hg-a::before{content:"성과가 아직 없을 때 해 볼 것"}html:not(.ft-on) .hg-r::before{content:"에고이즘에서 이 일을 하는 자리"}
+html:not(.ft-on) .hg-at::before{content:"동그라미마다 따로 나왔을 때(굵은 글자는 자동으로 바뀜)"}html:not(.ft-on) .hg-tip::before{content:"빈 동그라미에 덧붙는 말"}html:not(.ft-on) .hg-out::before{content:"동그라미 밖에 남은 일이 있을 때"}
