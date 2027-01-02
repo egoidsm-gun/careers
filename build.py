@@ -260,6 +260,10 @@ def main():
         body = body.replace('{{root}}', root)
         body = re.sub(r'\{\{posts:([^:}]+):(\d+)\}\}', lambda mm: post_cards(posts, mm.group(1), int(mm.group(2))), body)
         body = body.replace('{{interviews}}', post_cards(interviews, 'all', 12))
+        body = re.sub(r'\{\{svg:([\w-]+)\}\}', lambda mm: (SRC / 'svg' / f'{mm.group(1)}.svg').read_text(), body)   # 길어서 따로 둔 그림
+        if '{{grades}}' in body:      # 컬처핏 등급 이름 — fit.html에서 고치면 TEST 첫 화면도 같이 바뀐다. 돌아가며 이어지게 앞뒤로 두 줄씩 더 붙인다
+            g = [norm(re.sub(r'<[^>]*>', '', x)) for x in re.findall(r'class="ft-v">(.*?)</h2>', (PAGES / 'fit.html').read_text(), re.S)][::-1]
+            body = body.replace('{{grades}}', '<ol>' + ''.join(f'<li>{x}</li>' for x in g[-2:] + g + g[:2]) + '</ol>')
         og = meta.get('og', 'assets/img/hero.jpg')
         page = (lay_injected
                 .replace('{{title}}', esc(meta['title']))
